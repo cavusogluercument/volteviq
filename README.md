@@ -132,3 +132,6 @@ The Application screenshots workflow launches Studio and captures 15 pages plus 
 
 ### Windows installation
 Extract the source ZIP to a permanent folder, install Python 3.12 with the Python launcher, and run `install.ps1` in PowerShell after reviewing it. Use the desktop shortcut or `start.cmd`. Internet is required for dependencies. Windows CI packages the source after tests; this is not a standalone EXE/MSI installer.
+
+## Beta release candidate
+Version 0.9.0-beta.1 is a release candidate, not a published stable release. See [CHANGELOG](CHANGELOG.md) and [release checklist](docs/RELEASE_CHECKLIST.md). [Successful screenshot workflow](https://github.com/cavusogluercument/voltrivex/actions/runs/50707615479) provides the capture artifact; gallery verification is pending.
