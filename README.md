@@ -109,3 +109,6 @@ Not certified engineering or statutory payment software. Official TEDAŞ/ÇŞİD
 
 ### Studio integration
 The Streamlit sidebar now includes integrated project, advisor, telemetry, 3D quantities and tender pages with editable example JSON and downloadable results. This is a preliminary interface, not a finished CAD workstation.
+
+### CAD editor improvements
+Standalone `cad/index.html` now includes JSON import/export, undo/redo, layer assignment, node type labels and segment dimensions. Browser testing and DXF UI integration remain pending.
