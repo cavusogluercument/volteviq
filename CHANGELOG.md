@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.1 — release candidate preparation
+- Expanded Studio workspaces for network, connection, building, panel, GIS, takeoff, estimate and field payment.
+- Integrated field reconciliation and Academy lesson 26.
+- Expanded UI smoke tests and 25-image screenshot capture plan.
+- Release gates remain open; not certified for production engineering.
+
+# Changelog
+
 ## 0.9.0-beta.1 (release candidate)
 - Preliminary electrical calculations, network drawing and quantity takeoff.
 - Cost, procurement, field payment and final account modules.
