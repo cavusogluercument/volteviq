@@ -29,6 +29,7 @@ Voltrivex; elektrik tesisatı, AG/OG şebeke, abone bağlantısı, metraj, keşi
 | EV charging | ev_charging.py | AC/DC charging demand and energy screening |
 | Solar | solar.py | PV voltage screening and yield estimate |
 | Cost | cost.py, catalog.py, ledger.py, final_account.py, takeoff.py | Drawing-to-estimate mapping, measurement ledger, payment reconciliation |
+| Field | field_payment.py | Approved measurement to period payment integration |
 | Reports | reports.py, xlsx_report.py, pdf_report.py | CSV, Excel, PDF |
 | Academy | docs/academy/ | Turkish applied lessons |
 
@@ -53,11 +54,11 @@ Test source files and a CI workflow are present; passing results have not been i
 
 ## Applied field cases / Saha senaryoları
 
-20 synthetic examples of a planned 30: AG network, underground trench, OG overhead route, transformer, subscriber, apartment, office lighting, street lighting, motor panel, compensation, rooftop PV, earthing, short circuit, PLC pump station, backup power, EV charging, radial flow, GIS route, DXF route, drawing estimate. These are educational scenarios, not actual approved field projects.
+21 synthetic examples of a planned 30: AG network, underground trench, OG overhead route, transformer, subscriber, apartment, office lighting, street lighting, motor panel, compensation, rooftop PV, earthing, short circuit, PLC pump station, backup power, EV charging, radial flow, GIS route, DXF route, drawing estimate, field payment. These are educational scenarios, not actual approved field projects.
 
 ## Academy / Eğitim
 
-Fifteen Turkish lessons of a planned 20 cover building, indoor lighting, street lighting, motor panels, compensation, solar, earthing, short circuit, automation, backup power, EV charging, radial flow, GIS, DXF and quantity takeoff. Each explains concepts, formulas, assumptions, field workflow, common mistakes and exercises. In-app contextual lessons are planned.
+Sixteen Turkish lessons of a planned 20 cover building, indoor lighting, street lighting, motor panels, compensation, solar, earthing, short circuit, automation, backup power, EV charging, radial flow, GIS, DXF, quantity takeoff and field payment. Each explains concepts, formulas, assumptions, field workflow, common mistakes and exercises. In-app contextual lessons are planned.
 
 ## Roadmap / Yol haritası
 
