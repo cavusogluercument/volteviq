@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "name": "Tek düşey elektrot ön hesabı",
+  "resistivity": 100,
+  "length": 3,
+  "diameter": 0.016,
+  "limitations": "Homogeneous soil approximation; no touch voltage, lightning or compliance validation."
+}
