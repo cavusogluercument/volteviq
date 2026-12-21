@@ -1,0 +1,65 @@
+import streamlit as st
+import pandas as pd
+from io import StringIO, BytesIO
+from core import load_current, voltage_drop, parabolic_sag
+from cost import summarize
+from catalog import import_catalog
+from reports import export_payment
+from xlsx_report import export_xlsx
+from pdf_report import export_pdf
+
+st.set_page_config(page_title="Voltrivex Studio", layout="wide")
+st.title("Voltrivex Studio")
+st.caption("v0.5 development • Ön tasarım ve hesaplama prototipi")
+page=st.sidebar.radio("Modüller",["Proje merkezi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Hakediş"])
+try:
+    if page=="Proje merkezi":
+        st.header("Elektrik mühendisliği çalışma alanı")
+        st.info("CAD ve GIS çizim motorları bu arayüze henüz entegre edilmedi.")
+    elif page=="Elektrik hesapları":
+        kw=st.number_input("Güç (kW)",min_value=0.01,value=15.0)
+        v=st.number_input("Gerilim (V)",min_value=1.0,value=400.0)
+        pf=st.number_input("Güç faktörü",min_value=0.01,max_value=1.0,value=0.9)
+        phases=st.radio("Faz",[1,3],index=1)
+        current=load_current(kw,v,pf,phases)
+        st.metric("Akım (A)",f"{current:.2f}")
+        length=st.number_input("Hat uzunluğu (m)",min_value=0.01,value=100.0)
+        r=st.number_input("Direnç (ohm/km)",min_value=0.0,value=0.5)
+        x=st.number_input("Reaktans (ohm/km)",min_value=0.0,value=0.08)
+        st.metric("Gerilim düşümü (V)",f"{voltage_drop(current,length,r,x,pf,phases):.2f}")
+    elif page=="Mekanik":
+        l=st.number_input("Açıklık (m)",min_value=0.01,value=50.0)
+        w=st.number_input("Yayılı yük (N/m)",min_value=0.01,value=10.0)
+        h=st.number_input("Yatay çekme (N)",min_value=0.01,value=2500.0)
+        st.metric("Yaklaşık sehim (m)",f"{parabolic_sag(l,w,h):.3f}")
+        st.warning("Eş seviyeli mesnetler için ön hesap; buz, rüzgar ve sıcaklık dahil değildir.")
+    elif page=="Poz kütüphanesi":
+        uploaded=st.file_uploader("CSV fiyat listesi",type=["csv"])
+        if uploaded:
+            catalog=import_catalog(StringIO(uploaded.getvalue().decode("utf-8-sig")))
+            st.dataframe(pd.DataFrame.from_dict(catalog,orient="index"))
+            st.session_state["catalog"]=catalog
+        st.caption("Resmi fiyat listesi dahil değildir.")
+    else:
+        catalog=st.session_state.get("catalog",{})
+        default=[dict(code=k,planned=0.0,previous=0.0,cumulative=0.0,unit_price=float(v["unit_price"])) for k,v in catalog.items()] or [dict(code="DEMO-01",planned=100.0,previous=20.0,cumulative=50.0,unit_price=10.0)]
+        rows=st.data_editor(pd.DataFrame(default),num_rows="dynamic",key="payment_rows")
+        vat=st.number_input("KDV (%)",0.0,100.0,0.0)
+        deduction=st.number_input("Kesinti (%)",0.0,100.0,0.0)
+        report=summarize(rows.to_dict("records"),vat,deduction)
+        st.dataframe(pd.DataFrame(report["items"]))
+        a,b,c=st.columns(3)
+        a.metric("Brüt",str(report["gross"]))
+        b.metric("KDV",str(report["vat"]))
+        c.metric("Net",str(report["net"]))
+        csv=StringIO()
+        export_payment(csv,report)
+        st.download_button("CSV indir",csv.getvalue(),"hakedis.csv","text/csv")
+        xlsx=BytesIO()
+        export_xlsx(xlsx,report)
+        st.download_button("Excel indir",xlsx.getvalue(),"hakedis.xlsx")
+        pdf=BytesIO()
+        export_pdf(pdf,report)
+        st.download_button("PDF indir",pdf.getvalue(),"hakedis.pdf","application/pdf")
+except (ValueError,KeyError,ArithmeticError) as exc:
+    st.error(str(exc))
