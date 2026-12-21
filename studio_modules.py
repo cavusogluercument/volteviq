@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import streamlit as st
 from integrated import run_project
+from field_project import field_project
 from advisor import review_network
 from telemetry import analyze_telemetry
 from bim_route import route_quantities_3d
@@ -10,6 +11,7 @@ from tender import prepare_bid
 from project_validation import import_network
 EXAMPLES=Path(__file__).resolve().parent/"examples"
 MODULES={
+"Saha proje dosyası":("field_integrated_project.json",field_project,("nodes","edges","catalog","node_codes","cable_codes","stock","measurements","period"),("paid_gross","allowance_percent","vat","deduction")),
 "Bütünleşik proje":("field_integrated_project.json",run_project,("nodes","edges","catalog","node_codes","cable_codes","stock","measurements","period"),("allowance_percent","vat","deduction")),
 "Proje kontrolü":("field_network_review.json",review_network,("nodes","edges","source_ids","max_span_m"),()),
 "Telemetri":("field_telemetry.json",analyze_telemetry,("samples","nominal_v","tolerance_percent","max_current_a"),("max_gap_seconds",)),
