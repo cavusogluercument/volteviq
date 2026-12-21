@@ -23,14 +23,17 @@ from building_studio import render_building
 from panel_studio import render_panel
 from gis_studio import render_gis
 from takeoff_studio import render_takeoff
+from estimate_studio import render_estimate
 
 st.set_page_config(page_title="Volteviq Studio", layout="wide")
 st.title("Volteviq Studio")
 st.caption("v0.5 development • Ön tasarım ve hesaplama prototipi")
 mode=st.sidebar.radio("Kullanıcı seviyesi",["Başlangıç","Mühendis","Uzman"])
-page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı","GIS güzergahı","Otomatik metraj"])
+page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı","GIS güzergahı","Otomatik metraj","Poz ve keşif"])
 try:
-    if page=="Otomatik metraj":
+    if page=="Poz ve keşif":
+        render_estimate()
+    elif page=="Otomatik metraj":
         render_takeoff()
     elif page=="GIS güzergahı":
         render_gis()
