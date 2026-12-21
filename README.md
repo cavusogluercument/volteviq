@@ -1,47 +1,76 @@
 # Voltrivex Studio
 
-Electrical engineering design and progress-payment automation toolkit.
+**Electrical engineering design, quantity takeoff, progress payments and applied education.**
 
-**Development status:** v0.5 development — preliminary Python calculation and reporting modules. The desktop/CAD interface and screenshots have not yet been uploaded.
+[Source code](https://github.com/cavusogluercument/voltrivex) · [CI](https://github.com/cavusogluercument/voltrivex/actions) · [Academy](docs/academy/) · [Examples](examples/)
 
-## Implemented source modules
+> Development prototype (v0.5 development, not a verified release). Source availability does not imply tested or certified functionality.
 
-| Module | Purpose |
-|---|---|
-| core.py | Current, voltage drop, sag and basic payment |
-| cost.py | Itemized estimates and progress payments |
-| catalog.py | User-supplied CSV price catalog |
-| ledger.py | Period-based measurement ledger |
-| final_account.py | Final account reconciliation |
-| reports.py | CSV reporting |
-| xlsx_report.py | Excel reporting |
+## Türkçe — Proje hakkında
 
-## Installation and testing
+Voltrivex; elektrik tesisatı, AG/OG şebeke, abone bağlantısı, metraj, keşif, yeşil defter, hakediş ve uygulamalı mühendislik eğitimi için geliştirilen açık kaynaklı bir yazılım prototipidir.
+
+## Modules / Modüller
+
+| Area | Source | Current scope |
+|---|---|---|
+| Project center | projects.py, app.py | SQLite project metadata / proje kayıtları |
+| Design | design.py, symbols.py, layers.py, cad/index.html | Coordinate sketches, straight-line quantities, standalone SVG editor |
+| Grid | overhead.py, trench.py, core.py | Route, trench and approximate sag calculations |
+| Connect | connection.py | Preliminary cable screening |
+| Transformer | transformer.py | Demand and rating screening |
+| Building | building.py | Circuit schedules and route quantities |
+| Light | lighting.py, street_lighting.py | Lumen method and preliminary pole layout |
+| Panel | motor_panel.py | Motor load schedule |
+| Power | compensation.py, earthing.py | Reactive power and isolated rod resistance |
+| Solar | solar.py | PV voltage screening and yield estimate |
+| Cost | cost.py, catalog.py, ledger.py, final_account.py | Estimate, measurement ledger, payment reconciliation |
+| Reports | reports.py, xlsx_report.py, pdf_report.py | CSV, Excel, PDF |
+| Academy | docs/academy/ | Turkish applied lessons |
+
+## Quick start / Kurulum
+
+Python 3.12 recommended.
 
 ```bash
 git clone https://github.com/cavusogluercument/voltrivex.git
 cd voltrivex
 python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Open the standalone CAD prototype in a browser using cad/index.html. The Streamlit UI and CAD prototype are separate; newer calculation engines are not yet integrated into the UI.
+
+```bash
 python -m unittest discover -s tests -v
 ```
 
-[GitHub Actions](https://github.com/cavusogluercument/voltrivex/actions)
+Test source files and a CI workflow are present; passing results have not been independently verified for this update.
 
-## Türkçe
+## Applied field cases / Saha senaryoları
 
-Voltrivex elektrik mühendisliği, metraj, keşif, yeşil defter, hakediş ve kesin hesap işlemleri için geliştirilen bir prototiptir. CSV ve Excel rapor motorları kaynak kod olarak mevcuttur.
+12 synthetic examples of a planned 30: AG network, underground trench, OG overhead route, transformer, subscriber, apartment, office lighting, street lighting, motor panel, compensation, rooftop PV, earthing. These are educational scenarios, not actual approved field projects.
 
-Örnek pozlar `examples/unit_prices.csv` dosyasındadır; resmî TEDAŞ fiyatları değildir.
+## Academy / Eğitim
+
+Seven Turkish lessons of a planned 20 cover building, indoor lighting, street lighting, motor panels, compensation, solar and earthing. Each explains concepts, formulas, assumptions, field workflow, common mistakes and exercises. In-app contextual lessons are planned.
 
 ## Roadmap / Yol haritası
 
-- [ ] CAD and grid interface upload
-- [ ] Real screenshots and UI integration
-- [ ] PDF reports
-- [ ] Official catalog integration
-- [ ] GIS, simulation and desktop packaging
-- [ ] Engineering and regulatory validation
+- [x] Initial Python engines, example files and test source
+- [x] Streamlit and standalone SVG CAD prototypes
+- [x] CSV, XLSX and PDF report source
+- [ ] Integrate calculation engines, drawings and project persistence
+- [ ] Expand Academy and field examples
+- [ ] DXF/GIS and verified interoperability
+- [ ] Power flow, protection, photometry and detailed engineering checks
+- [ ] Verified official price catalogs and regulatory rules
+- [ ] CI validation, actual screenshots, desktop packaging and release
 
-## Limitations
+## Screenshots / Ekran görüntüleri
 
-Preliminary calculations only; not certified engineering or statutory payment software. TPRO interoperability is not verified. Tax and deduction percentages are generic. Test results must be checked in CI before release.
+Actual application screenshots are pending. Concept illustrations are not represented as screenshots.
+
+## Limitations / Sınırlar
+
+Not certified engineering or statutory payment software. Official TEDAŞ/ÇŞİDB prices are not bundled; example prices are synthetic. TPRO proprietary interoperability is unverified. Engineering and regulatory compliance, protection, lightning safety and official approvals require independent qualified review. No license is asserted here; check repository licensing before reuse.
