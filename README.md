@@ -1,4 +1,4 @@
-# Voltrivex Studio
+# Volteviq Studio
 
 **Electrical engineering design, quantity takeoff, progress payments and applied education.**
 
@@ -8,7 +8,7 @@
 
 ## Türkçe — Proje hakkında
 
-Voltrivex; elektrik tesisatı, AG/OG şebeke, abone bağlantısı, metraj, keşif, yeşil defter, hakediş ve uygulamalı mühendislik eğitimi için geliştirilen açık kaynaklı bir yazılım prototipidir.
+Volteviq; elektrik tesisatı, AG/OG şebeke, abone bağlantısı, metraj, keşif, yeşil defter, hakediş ve uygulamalı mühendislik eğitimi için geliştirilen açık kaynaklı bir yazılım prototipidir.
 
 ## Modules / Modüller
 
@@ -153,3 +153,6 @@ A new Studio workspace combines editable node/edge tables, coordinate route prev
 
 ### Subscriber connection designer
 Studio provides subscriber type, demand, phase, voltage, power factor, route length and editable cable candidate inputs, preliminary sizing, formula explanation, conceptual SVG and JSON report. Synthetic cable data must be replaced with verified installation-specific data. Protection and utility approval are not implemented.
+
+## Brand transition
+Volteviq is the new product name. The existing GitHub repository slug remains `voltrivex` until renamed; existing links and history are preserved. Trademark clearance is pending.
