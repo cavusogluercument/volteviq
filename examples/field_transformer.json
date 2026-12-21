@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "name": "Mahalle trafo tesisi ön boyutlandırma",
+  "primary_v": 34500,
+  "secondary_v": 400,
+  "loads": [
+    {
+      "kw": 180,
+      "pf": 0.9,
+      "demand": 1
+    }
+  ],
+  "reserve_percent": 20,
+  "ratings_kva": [
+    160,
+    250,
+    400,
+    630
+  ],
+  "expected": {
+    "demand_kva": 200,
+    "required_kva": 240,
+    "selected_kva": 250
+  },
+  "limitations": "Illustrative rating list and loads. No short circuit, thermal, protection or regulatory approval."
+}
