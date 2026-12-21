@@ -17,14 +17,17 @@ from xlsx_report import export_xlsx
 from pdf_report import export_pdf
 from studio_modules import MODULES, render_module
 from smart_ui import render_guide, render_academy
+from network_studio import render_network
 
 st.set_page_config(page_title="Voltrivex Studio", layout="wide")
 st.title("Voltrivex Studio")
 st.caption("v0.5 development • Ön tasarım ve hesaplama prototipi")
 mode=st.sidebar.radio("Kullanıcı seviyesi",["Başlangıç","Mühendis","Uzman"])
-page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy"])
+page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer"])
 try:
-    if page=="Proje rehberi":
+    if page=="AG/OG Designer":
+        render_network()
+    elif page=="Proje rehberi":
         render_guide(mode)
     elif page=="Academy":
         render_academy(mode)
