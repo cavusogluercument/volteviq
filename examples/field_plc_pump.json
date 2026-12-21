@@ -1,0 +1,66 @@
+{
+  "synthetic": true,
+  "name": "Pompa istasyonu PLC I/O planı",
+  "signals": [
+    {
+      "tag": "P1_RUN",
+      "kind": "DI"
+    },
+    {
+      "tag": "P1_FAULT",
+      "kind": "DI"
+    },
+    {
+      "tag": "P1_CMD",
+      "kind": "DO"
+    },
+    {
+      "tag": "P2_RUN",
+      "kind": "DI"
+    },
+    {
+      "tag": "P2_FAULT",
+      "kind": "DI"
+    },
+    {
+      "tag": "P2_CMD",
+      "kind": "DO"
+    },
+    {
+      "tag": "P3_RUN",
+      "kind": "DI"
+    },
+    {
+      "tag": "P3_FAULT",
+      "kind": "DI"
+    },
+    {
+      "tag": "P3_CMD",
+      "kind": "DO"
+    },
+    {
+      "tag": "LEVEL",
+      "kind": "AI"
+    },
+    {
+      "tag": "PRESSURE",
+      "kind": "AI"
+    },
+    {
+      "tag": "SPEED_REF",
+      "kind": "AO"
+    }
+  ],
+  "channels_per_module": {
+    "DI": 16,
+    "DO": 16,
+    "AI": 8,
+    "AO": 4
+  },
+  "reserve_percent": 20,
+  "expected": {
+    "total_signals": 12,
+    "total_modules": 4
+  },
+  "limitations": "Illustrative ordinary I/O inventory, not safety logic or wiring design."
+}
