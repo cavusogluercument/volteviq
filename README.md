@@ -45,7 +45,7 @@ Additional library-level calculation engines cover transformer demand, lighting,
 | **CAD sketch editor** | **Cost and estimation** |
 | ![CAD editor](screenshots/27-cad.png) | ![Cost workspace](screenshots/23-studio.png) |
 
-[View the application gallery (RC3 baseline; RC4 captures in release)](docs/SCREENSHOTS.md). Data shown is synthetic.
+[View the application gallery (29 real RC4 screenshots)](docs/SCREENSHOTS.md). Data shown is synthetic.
 
 ## Quick start / Kurulum
 

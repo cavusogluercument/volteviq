@@ -1,6 +1,6 @@
 # Volteviq Studio — application gallery
 
-27 real screenshots captured from a running RC3 build with Chromium; the calculation examples are synthetic. Click any image for full size.
+29 real screenshots captured from a running RC4 build with Chromium; the calculation examples are synthetic. Click any image for full size.
 
 ## Proje merkezi
 
@@ -110,3 +110,11 @@
 
 ![CAD editor](../screenshots/27-cad.png)
 
+
+## CAD exchange (DXF)
+
+![CAD exchange](../screenshots/28-studio.png)
+
+## Numerical verification center
+
+![Numerical verification center](../screenshots/29-studio.png)
