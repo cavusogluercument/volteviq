@@ -2,7 +2,7 @@
 
 **Electrical engineering design, quantity takeoff, progress payments and applied education.**
 
-[Source code](https://github.com/cavusogluercument/voltrivex) · [CI](https://github.com/cavusogluercument/voltrivex/actions) · [Academy](docs/academy/) · [Examples](examples/)
+[Source code](https://github.com/cavusogluercument/volteviq) · [CI](https://github.com/cavusogluercument/volteviq/actions) · [Academy](docs/academy/) · [Examples](examples/)
 
 > Development prototype (v0.5 development, not a verified release). Source availability does not imply tested or certified functionality.
 
@@ -38,8 +38,8 @@ Volteviq; elektrik tesisatı, AG/OG şebeke, abone bağlantısı, metraj, keşif
 Python 3.12 recommended.
 
 ```bash
-git clone https://github.com/cavusogluercument/voltrivex.git
-cd voltrivex
+git clone https://github.com/cavusogluercument/volteviq.git
+cd volteviq
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
@@ -134,12 +134,12 @@ The Application screenshots workflow launches Studio and captures 15 pages plus 
 Extract the source ZIP to a permanent folder, install Python 3.12 with the Python launcher, and run `install.ps1` in PowerShell after reviewing it. Use the desktop shortcut or `start.cmd`. Internet is required for dependencies. Windows CI packages the source after tests; this is not a standalone EXE/MSI installer.
 
 ## Beta release candidate
-Version 0.9.0-beta.1 is a release candidate, not a published stable release. See [CHANGELOG](CHANGELOG.md) and [release checklist](docs/RELEASE_CHECKLIST.md). [Successful screenshot workflow](https://github.com/cavusogluercument/voltrivex/actions/runs/50707615479) provides the capture artifact; gallery verification is pending.
+Version 0.9.0-beta.1 is a release candidate, not a published stable release. See [CHANGELOG](CHANGELOG.md) and [release checklist](docs/RELEASE_CHECKLIST.md). [Successful screenshot workflow](https://github.com/cavusogluercument/volteviq/actions/runs/50707615479) provides the capture artifact; gallery verification is pending.
 
 ## Verified build artifacts
-- [Windows source distribution — successful CI](https://github.com/cavusogluercument/voltrivex/actions/runs/50707935693)
-- [Chromium screenshot archive — successful capture](https://github.com/cavusogluercument/voltrivex/actions/runs/50707615479)
-- [Python and Streamlit tests — successful CI](https://github.com/cavusogluercument/voltrivex/actions/runs/50707935722)
+- [Windows source distribution — successful CI](https://github.com/cavusogluercument/volteviq/actions/runs/50707935693)
+- [Chromium screenshot archive — successful capture](https://github.com/cavusogluercument/volteviq/actions/runs/50707615479)
+- [Python and Streamlit tests — successful CI](https://github.com/cavusogluercument/volteviq/actions/runs/50707935722)
 Artifacts are available on the run pages while retained by GitHub. Windows installation and individual image inspection remain unverified.
 
 ### Single-line diagram prototype
@@ -155,7 +155,7 @@ A new Studio workspace combines editable node/edge tables, coordinate route prev
 Studio provides subscriber type, demand, phase, voltage, power factor, route length and editable cable candidate inputs, preliminary sizing, formula explanation, conceptual SVG and JSON report. Synthetic cable data must be replaced with verified installation-specific data. Protection and utility approval are not implemented.
 
 ## Brand transition
-Volteviq is the new product name. The existing GitHub repository slug remains `voltrivex` until renamed; existing links and history are preserved. Trademark clearance is pending.
+Volteviq is the new product name. The repository is now `volteviq`; history is preserved. Trademark clearance is pending.
 
 ### Volteviq Building Designer
 Editable residential circuit schedule with installed power, current, point counts, cable route quantities, formula explanations and CSV/JSON exports. The example is synthetic. Architectural CAD placement, protection sizing and official compliance are not implemented. Runtime verification pending.
@@ -179,12 +179,15 @@ Estimate JSON import, editable field measurements, approved-only payment calcula
 Integrated geometry, estimate, procurement, approved period payment and provisional gross reconciliation. See [Academy lesson 26](docs/academy/26-field-project-tr.md). Synthetic data only; electrical design validation and final acceptance are separate. Tests pending verification.
 
 ### Application screenshots
-[25-image capture index](docs/SCREENSHOTS.md) · [Screenshot workflow and artifacts](https://github.com/cavusogluercument/voltrivex/actions/workflows/screenshots.yml). Expanded capture pending verification; images are not yet committed to the repository.
+[25-image capture index](docs/SCREENSHOTS.md) · [Screenshot workflow and artifacts](https://github.com/cavusogluercument/volteviq/actions/workflows/screenshots.yml). Expanded capture pending verification; images are not yet committed to the repository.
 
 ## Release candidate preparation
-Source version: `1.0.0-rc.1`. [Release notes and gates](docs/RELEASE_RC1.md). No stable release or certification is claimed. Repository slug remains `voltrivex`.
+Source version: `1.0.0-rc.1`. [Release notes and gates](docs/RELEASE_RC1.md). No stable release or certification is claimed. Repository slug is `volteviq`.
 
 ## Verified CI artifacts
-- [Python tests — passed](https://github.com/cavusogluercument/voltrivex/actions/runs/50712270062)
-- [Windows source distribution — passed](https://github.com/cavusogluercument/voltrivex/actions/runs/50712270073/artifacts/17401046625)
-- [Expanded screenshot archive — passed](https://github.com/cavusogluercument/voltrivex/actions/runs/50712181941/artifacts/17401146037) (earlier commit; individual images not inspected or committed).
+- [Python tests — passed](https://github.com/cavusogluercument/volteviq/actions/runs/50712270062)
+- [Windows source distribution — passed](https://github.com/cavusogluercument/volteviq/actions/runs/50712270073/artifacts/17401046625)
+- [Expanded screenshot archive — passed](https://github.com/cavusogluercument/volteviq/actions/runs/50712181941/artifacts/17401146037) (earlier commit; individual images not inspected or committed).
+
+## v1.0.0-rc.2
+Adds a bilingual five-question Academy quiz with scoring and explanations, and a rule-based engineering review page. 26 Studio pages plus standalone CAD. Screenshot workflow targets 27 images; new run verification pending. Full UI translation, LLM, official catalogs, TPRO import, standalone EXE and production certification remain outstanding. Earlier stages 53–63 were design prototypes, not integrated implementations.
