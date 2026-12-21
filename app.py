@@ -3,6 +3,7 @@ from pathlib import Path
 from projects import ProjectStore
 from design import analyze_network
 from symbols import SYMBOLS, symbol_for
+from layers import LAYERS, visible_segments
 import matplotlib.pyplot as plt
 import pandas as pd
 from io import StringIO, BytesIO
@@ -34,13 +35,14 @@ try:
     elif page=="Şebeke çizimi":
         st.header("Koordinat tabanlı AG/OG şebeke taslağı")
         nodes=st.data_editor(pd.DataFrame([dict(id="TR",x=0.0,y=0.0,kind="Trafo"),dict(id="D1",x=50.0,y=0.0,kind="AG direği"),dict(id="D2",x=50.0,y=40.0,kind="Abone")]),num_rows="dynamic",key="network_nodes",column_config={"kind":st.column_config.SelectboxColumn("Sembol",options=list(SYMBOLS),required=True)})
-        edges=st.data_editor(pd.DataFrame([dict(id="L1",start="TR",end="D1",cable="DEMO-01"),dict(id="L2",start="D1",end="D2",cable="DEMO-01")]),num_rows="dynamic",key="network_edges")
+        edges=st.data_editor(pd.DataFrame([dict(id="L1",start="TR",end="D1",cable="DEMO-01",layer="AG"),dict(id="L2",start="D1",end="D2",cable="DEMO-01",layer="AG")]),num_rows="dynamic",key="network_edges",column_config={"layer":st.column_config.SelectboxColumn("Katman",options=list(LAYERS),required=True)})
+        visible=st.multiselect("Görünür katmanlar",list(LAYERS),default=list(LAYERS))
         result=analyze_network(nodes.to_dict("records"),edges.to_dict("records"))
         points={str(n["id"]).strip():(float(n["x"]),float(n["y"])) for n in nodes.to_dict("records")}
         fig,ax=plt.subplots()
-        for seg in result["segments"]:
+        for seg in visible_segments(result["segments"],edges.to_dict("records"),visible):
             a,b=points[seg["start"]],points[seg["end"]]
-            ax.plot([a[0],b[0]],[a[1],b[1]],color="#0891b2")
+            ax.plot([a[0],b[0]],[a[1],b[1]],color=LAYERS[seg["layer"]])
             ax.annotate(f'{seg["length_m"]:.1f} m',((a[0]+b[0])/2,(a[1]+b[1])/2))
         for node in nodes.to_dict("records"):
             name=str(node["id"]).strip()
@@ -55,6 +57,7 @@ try:
         st.pyplot(fig)
         plt.close(fig)
         st.subheader("Otomatik kablo metrajı")
+        st.caption("Gizlenen katmanlar toplam metraja dahildir.")
         quantities=pd.DataFrame([dict(code=k,length_m=v) for k,v in result["quantities"].items()])
         st.dataframe(quantities)
         st.download_button("Metraj CSV indir",quantities.to_csv(index=False),"metraj.csv","text/csv")
