@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "estimate": {
+    "items": [
+      {
+        "code": "DEMO-C",
+        "quantity": 100,
+        "unit": "m",
+        "unit_price": 100
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "1",
+      "code": "DEMO-C",
+      "quantity": 20,
+      "unit": "m",
+      "period": 1,
+      "status": "approved",
+      "attachment_ref": "DEMO-A1",
+      "reviewer": "demo"
+    },
+    {
+      "id": "2",
+      "code": "DEMO-C",
+      "quantity": 30,
+      "unit": "m",
+      "period": 2,
+      "status": "approved",
+      "attachment_ref": "DEMO-A2",
+      "reviewer": "demo"
+    },
+    {
+      "id": "3",
+      "code": "DEMO-C",
+      "quantity": 10,
+      "unit": "m",
+      "period": 2,
+      "status": "draft"
+    }
+  ],
+  "period": 2,
+  "expected_gross": 3000
+}
