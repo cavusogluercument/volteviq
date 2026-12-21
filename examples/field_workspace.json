@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "project": "AG-001",
+  "owner": "demo-owner",
+  "viewer": "demo-reader",
+  "revisions": [
+    {
+      "version": 1,
+      "payload": {
+        "length_m": 50
+      }
+    },
+    {
+      "version": 2,
+      "payload": {
+        "length_m": 60
+      }
+    }
+  ],
+  "expected_viewer_write": "denied"
+}
