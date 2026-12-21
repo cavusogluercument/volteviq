@@ -1,28 +1,47 @@
 # Voltrivex Studio
 
-Electrical CAD, distribution network design, engineering calculations, quantity takeoff, cost estimation and progress payment automation.
+Electrical engineering design and progress-payment automation toolkit.
 
-**Status:** v0.4 prototype; source package and screenshots pending upload.
+**Development status:** v0.5 development — preliminary Python calculation and reporting modules. The desktop/CAD interface and screenshots have not yet been uploaded.
 
-## Modules / Modüller
+## Implemented source modules
 
-- Electrical CAD / Elektrik çizimi
-- Grid & Connect / AG-OG şebeke ve abone bağlantıları
-- Power / Elektrik hesapları
-- GIS / Yerel koordinatlar
-- Mechanical / Sehim ön hesabı
-- Quantity, Estimate & Payment / Metraj, keşif ve hakediş
+| Module | Purpose |
+|---|---|
+| core.py | Current, voltage drop, sag and basic payment |
+| cost.py | Itemized estimates and progress payments |
+| catalog.py | User-supplied CSV price catalog |
+| ledger.py | Period-based measurement ledger |
+| final_account.py | Final account reconciliation |
+| reports.py | CSV reporting |
+| xlsx_report.py | Excel reporting |
 
-## Getting started / Kurulum
+## Installation and testing
 
-After the source files are uploaded, open `index.html` in a modern browser. Python tests: `python -m unittest discover -s tests`.
+```bash
+git clone https://github.com/cavusogluercument/voltrivex.git
+cd voltrivex
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+[GitHub Actions](https://github.com/cavusogluercument/voltrivex/actions)
+
+## Türkçe
+
+Voltrivex elektrik mühendisliği, metraj, keşif, yeşil defter, hakediş ve kesin hesap işlemleri için geliştirilen bir prototiptir. CSV ve Excel rapor motorları kaynak kod olarak mevcuttur.
+
+Örnek pozlar `examples/unit_prices.csv` dosyasındadır; resmî TEDAŞ fiyatları değildir.
 
 ## Roadmap / Yol haritası
 
-Official unit-price catalog imports, advanced GIS, mechanical analysis, simulation, BIM and desktop packaging.
+- [ ] CAD and grid interface upload
+- [ ] Real screenshots and UI integration
+- [ ] PDF reports
+- [ ] Official catalog integration
+- [ ] GIS, simulation and desktop packaging
+- [ ] Engineering and regulatory validation
 
-## Limitations / Sınırlamalar
+## Limitations
 
-Educational prototype; not certified for engineering approval. TPRO compatibility and official TEDAŞ compliance are not verified. Unit prices are user-entered.
-
-Eğitim ve ön tasarım prototipidir; yetkili mühendis kontrolü gerektirir.
+Preliminary calculations only; not certified engineering or statutory payment software. TPRO interoperability is not verified. Tax and deduction percentages are generic. Test results must be checked in CI before release.
