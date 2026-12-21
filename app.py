@@ -1,4 +1,6 @@
 import streamlit as st
+from pathlib import Path
+from projects import ProjectStore
 import pandas as pd
 from io import StringIO, BytesIO
 from core import load_current, voltage_drop, parabolic_sag
@@ -17,6 +19,14 @@ page=st.sidebar.radio("Modüller",["Proje merkezi","Elektrik hesapları","Mekani
 try:
     if page=="Proje merkezi":
         st.header("Elektrik mühendisliği çalışma alanı")
+        store=ProjectStore(Path.home()/".voltrivex"/"projects.db")
+        with st.form("new_project",clear_on_submit=True):
+            name=st.text_input("Proje adı")
+            kind=st.selectbox("Proje türü",["Bina","AG şebeke","OG şebeke","Abone bağlantısı","Hakediş"])
+            if st.form_submit_button("Proje oluştur"):
+                store.create(name,kind)
+                st.success("Proje kaydedildi")
+        st.dataframe(pd.DataFrame(store.list()))
         st.info("CAD ve GIS çizim motorları bu arayüze henüz entegre edilmedi.")
     elif page=="Elektrik hesapları":
         kw=st.number_input("Güç (kW)",min_value=0.01,value=15.0)
