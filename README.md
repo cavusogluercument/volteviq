@@ -82,3 +82,6 @@ Not certified engineering or statutory payment software. Official TEDAŞ/ÇŞİD
 
 ### Project scheduling
 ` schedule.py ` implements finish-to-start critical path scheduling. See [field example](examples/field_project_schedule.json) and [Turkish lesson](docs/academy/17-schedule-tr.md). Calendar and resource scheduling are not implemented.
+
+### Inventory planning
+`inventory.py` calculates purchase requirements from estimate quantities, available stock, reservations, incoming deliveries and safety stock. [Example](examples/field_inventory.json) · [Turkish lesson](docs/academy/18-inventory-tr.md). Persistent stock transactions and procurement approvals are not implemented.
