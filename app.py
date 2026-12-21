@@ -28,7 +28,7 @@ from payment_studio import render_payment
 
 st.set_page_config(page_title="Volteviq Studio", layout="wide")
 st.title("Volteviq Studio")
-st.caption("v0.5 development • Ön tasarım ve hesaplama prototipi")
+st.caption("v1.0.0-rc.1 • Ön tasarım ve hesaplama prototipi")
 mode=st.sidebar.radio("Kullanıcı seviyesi",["Başlangıç","Mühendis","Uzman"])
 page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı","GIS güzergahı","Otomatik metraj","Poz ve keşif","Saha hakedişi"])
 try:
