@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "name": "Yeraltı AG kablo güzergahı",
+  "inputs": {
+    "length": 100,
+    "width": 0.6,
+    "depth": 1,
+    "bedding_depth": 0.2,
+    "cable_count": 2
+  },
+  "expected": {
+    "excavation_m3": 60,
+    "bedding_m3": 12,
+    "remaining_volume_m3": 48,
+    "surface_m2": 60,
+    "cable_m": 200
+  },
+  "note": "Illustrative dimensions only; not prescribed by TEDAS. Remaining volume is not approved backfill quantity.",
+  "reference": "https://www.tedas.gov.tr/FileUpload/MediaFolder/8a9fcc4a-eb76-4a0e-a589-9abf3ab4e7e6.pdf"
+}
