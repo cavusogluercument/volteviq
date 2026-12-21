@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "name": "300 m sokak aydınlatması",
+  "length_m": 300,
+  "max_spacing_m": 30,
+  "watts": 100,
+  "hours_per_day": 12,
+  "expected": {
+    "pole_count": 11,
+    "spacing_m": 30,
+    "route_m": 300,
+    "installed_kw": 1.1,
+    "annual_kwh": 4818
+  },
+  "limitations": "Single-sided layout with poles at both endpoints; spacing is illustrative, not photometrically validated."
+}
