@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "name": "Sentetik dağıtım güzergahı",
+  "coordinate_order": "longitude, latitude",
+  "crs": "WGS84",
+  "points": [
+    [
+      39.7,
+      40.9
+    ],
+    [
+      39.701,
+      40.9
+    ],
+    [
+      39.701,
+      40.901
+    ]
+  ],
+  "limitations": "Illustrative coordinates, not an existing utility route. Spherical horizontal distance only."
+}
