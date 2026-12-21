@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "name": "Mesken abone bağlantısı",
+  "kw": 10,
+  "demand": 1,
+  "voltage": 230,
+  "pf": 1,
+  "phases": 1,
+  "length": 30,
+  "drop_limit_percent": 3,
+  "candidates": [
+    {
+      "section_mm2": 4,
+      "derated_ampacity_a": 20,
+      "r_ohm_km": 5,
+      "x_ohm_km": 0.08
+    },
+    {
+      "section_mm2": 10,
+      "derated_ampacity_a": 50,
+      "r_ohm_km": 2,
+      "x_ohm_km": 0.08
+    }
+  ],
+  "expected": {
+    "current_a": 43.47826,
+    "selected_section_mm2": 10
+  },
+  "limitations": "Synthetic cable data and drop limit, not official sizing. No fault loop, protection, installation or utility approval."
+}
