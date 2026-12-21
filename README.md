@@ -144,3 +144,6 @@ Artifacts are available on the run pages while retained by GitHub. Windows insta
 
 ### Single-line diagram prototype
 `single_line.single_line(nodes, edges, source)` generates an SVG block diagram of a connected radial network, with escaped node and cable labels. It is a preliminary topology view, not an IEC symbol library or approved electrical drawing. Studio integration and browser verification are pending.
+
+### Electrical symbols
+Twelve conceptual SVG symbols are available in `electrical_symbols.py` and used for recognized node types in the radial diagram. These are not verified IEC symbols; connector alignment and browser rendering require further validation.
