@@ -97,3 +97,6 @@ Not certified engineering or statutory payment software. Official TEDAŞ/ÇŞİD
 
 ### Offline telemetry screening
 `telemetry.py` estimates energy from timestamped power samples and flags voltage, current and data gaps. [Example](examples/field_telemetry.json) · [Turkish lesson](docs/academy/22-telemetry-tr.md). No live SCADA, device control or billing-grade measurement.
+
+### Local workspace revisions
+`workspace.py` provides SQLite revision storage, caller-supplied role checks, optimistic concurrency and local backups. [Example](examples/field_workspace.json) · [Turkish lesson](docs/academy/23-workspace-tr.md). No authentication or hosted cloud service is implemented.
