@@ -174,3 +174,6 @@ User CSV price catalog, takeoff JSON import, unit matching, VAT, unit cost analy
 
 ### Volteviq Progress Payment
 Estimate JSON import, editable field measurements, approved-only payment calculation, period totals, VAT/deduction and CSV/XLSX/PDF/JSON exports. Approval references are self-reported, not authenticated. No statutory payment certificate, automatic final account integration or runtime verification yet.
+
+### Volteviq Field Projects
+Integrated geometry, estimate, procurement, approved period payment and provisional gross reconciliation. See [Academy lesson 26](docs/academy/26-field-project-tr.md). Synthetic data only; electrical design validation and final acceptance are separate. Tests pending verification.
