@@ -21,3 +21,15 @@ class StudioUITests(unittest.TestCase):
         next(w for w in app.button if w.label=="Hesapla").click().run()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
+
+    def test_recent_workspaces(self):
+        app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=60).run()
+        for page in ("AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı","GIS güzergahı","Otomatik metraj","Poz ve keşif","Saha hakedişi","Saha proje dosyası"):
+            with self.subTest(page=page):
+                next(w for w in app.radio if w.label=="Modüller").set_value(page).run()
+                self.assertFalse(app.exception)
+                self.assertFalse(app.error)
+                if page=="Saha proje dosyası":
+                    next(w for w in app.button if w.label=="Hesapla").click().run()
+                    self.assertFalse(app.exception)
+                    self.assertFalse(app.error)
