@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "items": [
+    {
+      "code": "DEMO-C",
+      "quantity": 100,
+      "material": 80,
+      "labor": 15,
+      "equipment": 0,
+      "transport": 5
+    }
+  ],
+  "overhead_percent": 10,
+  "profit_percent": 20,
+  "vat_percent": 20,
+  "expected_subtotal": 13200,
+  "expected_total": 15840
+}
