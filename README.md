@@ -177,3 +177,6 @@ Estimate JSON import, editable field measurements, approved-only payment calcula
 
 ### Volteviq Field Projects
 Integrated geometry, estimate, procurement, approved period payment and provisional gross reconciliation. See [Academy lesson 26](docs/academy/26-field-project-tr.md). Synthetic data only; electrical design validation and final acceptance are separate. Tests pending verification.
+
+### Application screenshots
+[25-image capture index](docs/SCREENSHOTS.md) · [Screenshot workflow and artifacts](https://github.com/cavusogluercument/voltrivex/actions/workflows/screenshots.yml). Expanded capture pending verification; images are not yet committed to the repository.
