@@ -129,3 +129,6 @@ The Application screenshots workflow launches Studio and captures 15 pages plus 
 - [Engineering reference](docs/ENGINEERING_REFERENCE.md)
 - [Contributing](CONTRIBUTING.md)
 - [Academy](docs/academy/)
+
+### Windows installation
+Extract the source ZIP to a permanent folder, install Python 3.12 with the Python launcher, and run `install.ps1` in PowerShell after reviewing it. Use the desktop shortcut or `start.cmd`. Internet is required for dependencies. Windows CI packages the source after tests; this is not a standalone EXE/MSI installer.
