@@ -16,13 +16,19 @@ from reports import export_payment
 from xlsx_report import export_xlsx
 from pdf_report import export_pdf
 from studio_modules import MODULES, render_module
+from smart_ui import render_guide, render_academy
 
 st.set_page_config(page_title="Voltrivex Studio", layout="wide")
 st.title("Voltrivex Studio")
 st.caption("v0.5 development • Ön tasarım ve hesaplama prototipi")
-page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES))
+mode=st.sidebar.radio("Kullanıcı seviyesi",["Başlangıç","Mühendis","Uzman"])
+page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy"])
 try:
-    if page in MODULES:
+    if page=="Proje rehberi":
+        render_guide(mode)
+    elif page=="Academy":
+        render_academy(mode)
+    elif page in MODULES:
         render_module(page)
     elif page=="Proje merkezi":
         st.header("Elektrik mühendisliği çalışma alanı")
