@@ -115,3 +115,6 @@ Standalone `cad/index.html` now includes JSON import/export, undo/redo, layer as
 
 ### Guided learning
 Studio includes three user levels, manual project preparation checklists and an Academy reader for numbered Turkish lessons. User levels currently affect guidance only, not engineering algorithms or permissions.
+
+### Quality checks
+CI includes Python syntax compilation, unit tests and Streamlit smoke tests for the project guide, Academy and integrated calculation page. Browser CAD tests and independent engineering verification remain pending.
