@@ -88,3 +88,6 @@ Not certified engineering or statutory payment software. Official TEDAŞ/ÇŞİD
 
 ### Tender preparation
 `tender.py` provides illustrative unit cost analysis and bid totals. [Example](examples/field_tender.json) · [Turkish lesson](docs/academy/19-tender-tr.md). No official procurement or tax compliance is asserted.
+
+### Explainable engineering advisor
+`advisor.py` checks geometric connectivity and user-defined span limits with explanations. [Example](examples/field_network_review.json) · [Turkish lesson](docs/academy/20-advisor-tr.md). Rule-based only; no generative AI or compliance certification.
