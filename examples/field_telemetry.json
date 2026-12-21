@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "nominal_v": 400,
+  "tolerance_percent": 10,
+  "max_current_a": 50,
+  "samples": [
+    {
+      "timestamp_s": 0,
+      "voltage_v": 400,
+      "current_a": 20,
+      "power_kw": 10
+    },
+    {
+      "timestamp_s": 60,
+      "voltage_v": 350,
+      "current_a": 60,
+      "power_kw": 20
+    }
+  ],
+  "expected_energy_kwh": 0.25,
+  "expected_alarm_codes": [
+    "VOLTAGE_LIMIT",
+    "CURRENT_LIMIT"
+  ]
+}
