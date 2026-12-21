@@ -21,14 +21,17 @@ from network_studio import render_network
 from connection_studio import render_connection
 from building_studio import render_building
 from panel_studio import render_panel
+from gis_studio import render_gis
 
 st.set_page_config(page_title="Volteviq Studio", layout="wide")
 st.title("Volteviq Studio")
 st.caption("v0.5 development • Ön tasarım ve hesaplama prototipi")
 mode=st.sidebar.radio("Kullanıcı seviyesi",["Başlangıç","Mühendis","Uzman"])
-page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı"])
+page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı","GIS güzergahı"])
 try:
-    if page=="Pano tasarımı":
+    if page=="GIS güzergahı":
+        render_gis()
+    elif page=="Pano tasarımı":
         render_panel()
     elif page=="Bina tasarımı":
         render_building()
