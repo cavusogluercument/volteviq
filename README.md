@@ -16,7 +16,7 @@ Voltrivex; elektrik tesisatı, AG/OG şebeke, abone bağlantısı, metraj, keşi
 |---|---|---|
 | Project center | projects.py, app.py | SQLite project metadata / proje kayıtları |
 | Design | design.py, symbols.py, layers.py, cad/index.html | Coordinate sketches, straight-line quantities, standalone SVG editor |
-| Grid | overhead.py, trench.py, core.py | Route, trench and approximate sag calculations |
+| Grid | overhead.py, trench.py, core.py, grid_flow.py | Route, trench, sag and linearized radial flow screening |
 | Connect | connection.py | Preliminary cable screening |
 | Transformer | transformer.py | Demand and rating screening |
 | Building | building.py | Circuit schedules and route quantities |
@@ -52,11 +52,11 @@ Test source files and a CI workflow are present; passing results have not been i
 
 ## Applied field cases / Saha senaryoları
 
-16 synthetic examples of a planned 30: AG network, underground trench, OG overhead route, transformer, subscriber, apartment, office lighting, street lighting, motor panel, compensation, rooftop PV, earthing, short circuit, PLC pump station, backup power, EV charging. These are educational scenarios, not actual approved field projects.
+17 synthetic examples of a planned 30: AG network, underground trench, OG overhead route, transformer, subscriber, apartment, office lighting, street lighting, motor panel, compensation, rooftop PV, earthing, short circuit, PLC pump station, backup power, EV charging, radial flow. These are educational scenarios, not actual approved field projects.
 
 ## Academy / Eğitim
 
-Eleven Turkish lessons of a planned 20 cover building, indoor lighting, street lighting, motor panels, compensation, solar, earthing, short circuit, automation, backup power and EV charging. Each explains concepts, formulas, assumptions, field workflow, common mistakes and exercises. In-app contextual lessons are planned.
+Twelve Turkish lessons of a planned 20 cover building, indoor lighting, street lighting, motor panels, compensation, solar, earthing, short circuit, automation, backup power, EV charging and radial flow. Each explains concepts, formulas, assumptions, field workflow, common mistakes and exercises. In-app contextual lessons are planned.
 
 ## Roadmap / Yol haritası
 
