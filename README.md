@@ -91,3 +91,6 @@ Not certified engineering or statutory payment software. Official TEDAŞ/ÇŞİD
 
 ### Explainable engineering advisor
 `advisor.py` checks geometric connectivity and user-defined span limits with explanations. [Example](examples/field_network_review.json) · [Turkish lesson](docs/academy/20-advisor-tr.md). Rule-based only; no generative AI or compliance certification.
+
+### 3D route quantities
+`bim_route.py` calculates straight-segment 3D centerline quantities in metres. [Factory example](examples/field_bim_factory.json) · [Turkish lesson](docs/academy/21-bim-tr.md). IFC and solid modeling are not implemented.
