@@ -1,3 +1,9 @@
+# v1.0.0-rc.2
+
+- Bilingual Academy quiz and preliminary engineering review integrated into Studio.
+- Four additional unit tests; screenshot capture targets 27 images.
+- Repository renamed to volteviq. No production certification or stable release claimed.
+
 # Changelog
 
 ## 1.0.0-rc.1 — release candidate preparation
