@@ -15,13 +15,16 @@ from final_account import reconcile
 from reports import export_payment
 from xlsx_report import export_xlsx
 from pdf_report import export_pdf
+from studio_modules import MODULES, render_module
 
 st.set_page_config(page_title="Voltrivex Studio", layout="wide")
 st.title("Voltrivex Studio")
 st.caption("v0.5 development • Ön tasarım ve hesaplama prototipi")
-page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"])
+page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES))
 try:
-    if page=="Proje merkezi":
+    if page in MODULES:
+        render_module(page)
+    elif page=="Proje merkezi":
         st.header("Elektrik mühendisliği çalışma alanı")
         store=ProjectStore(Path.home()/".voltrivex"/"projects.db")
         with st.form("new_project",clear_on_submit=True):
