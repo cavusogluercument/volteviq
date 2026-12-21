@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "name": "Ofis iç aydınlatması",
+  "area_m2": 60,
+  "target_lux": 500,
+  "luminaire_lm": 4000,
+  "utilization": 0.6,
+  "maintenance": 0.8,
+  "watts": 36,
+  "hours_per_day": 8,
+  "expected": {
+    "count": 16,
+    "maintained_lux": 512,
+    "power_w": 576,
+    "annual_kwh": 1681.92
+  },
+  "limitations": "Illustrative target and factors; no uniformity, glare or photometric validation."
+}
