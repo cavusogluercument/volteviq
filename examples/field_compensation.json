@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "name": "100 kW endüstriyel yük kompanzasyonu",
+  "kw": 100,
+  "initial_pf": 0.8,
+  "target_pf": 0.95,
+  "voltage": 400,
+  "expected": {
+    "initial_kvar": 75,
+    "capacitor_kvar": 42.13158948
+  },
+  "limitations": "Steady inductive sinusoidal load. No harmonic resonance, switching, step selection or tariff validation."
+}
