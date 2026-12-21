@@ -1,0 +1,32 @@
+{
+  "synthetic": true,
+  "name": "34.5 kV kırsal OG güzergahı",
+  "nominal_voltage_kv": 34.5,
+  "poles": [
+    {
+      "id": "P1",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "P2",
+      "x": 50,
+      "y": 0
+    },
+    {
+      "id": "P3",
+      "x": 100,
+      "y": 0
+    }
+  ],
+  "distributed_load_n_m": 10,
+  "horizontal_tension_n": 2500,
+  "conductors": 3,
+  "expected": {
+    "route_m": 100,
+    "straight_conductor_m": 300,
+    "pole_count": 3,
+    "sag_m_per_span": 1.25
+  },
+  "limitations": "Illustrative inputs only; no clearance, wind, ice, temperature, pole strength or protection validation."
+}
