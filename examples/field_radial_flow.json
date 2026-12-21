@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "root": "S",
+  "voltage": 400,
+  "buses": [
+    {
+      "id": "S",
+      "kw": 0,
+      "kvar": 0
+    },
+    {
+      "id": "A",
+      "kw": 20,
+      "kvar": 10
+    }
+  ],
+  "branches": [
+    {
+      "start": "S",
+      "end": "A",
+      "r_ohm": 0.1,
+      "x_ohm": 0.04
+    }
+  ],
+  "expected": {
+    "bus_voltage_v": {
+      "S": 400,
+      "A": 394
+    },
+    "total_loss_kw": 0.3125
+  },
+  "limitations": "Linearized balanced radial model; no iterative AC solution."
+}
