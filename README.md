@@ -168,3 +168,6 @@ Editable WGS84 route points, map markers, spherical segment distances and GeoJSO
 
 ### Volteviq Quantity Takeoff
 Editable drawing geometry, validated network JSON upload, cable allowance, node counts, user price mapping and CSV/JSON reports. Trench and conduit quantities are not automatically inferred. Runtime verification pending.
+
+### Volteviq Cost & Estimation
+User CSV price catalog, takeoff JSON import, unit matching, VAT, unit cost analysis and CSV/XLSX/JSON estimate exports. Official catalogues and estimate PDF export are not bundled; tests pending verification.
