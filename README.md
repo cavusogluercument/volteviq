@@ -150,3 +150,6 @@ Twelve conceptual SVG symbols are available in `electrical_symbols.py` and used 
 
 ### AG/OG Designer
 A new Studio workspace combines editable node/edge tables, coordinate route preview, radial SVG diagram, cable quantities and JSON/DXF exports. It is a prototype, not TPRO file compatibility or a full graphical network editor. Runtime verification pending.
+
+### Subscriber connection designer
+Studio provides subscriber type, demand, phase, voltage, power factor, route length and editable cable candidate inputs, preliminary sizing, formula explanation, conceptual SVG and JSON report. Synthetic cable data must be replaced with verified installation-specific data. Protection and utility approval are not implemented.
