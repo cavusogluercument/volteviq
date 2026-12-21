@@ -1,0 +1,59 @@
+{
+  "name": "Mahalle AG şebekesi yenileme",
+  "synthetic": true,
+  "coordinate_unit": "m",
+  "voltage_v": 400,
+  "nodes": [
+    {
+      "id": "TR1",
+      "x": 0,
+      "y": 0,
+      "kind": "Trafo"
+    },
+    {
+      "id": "D1",
+      "x": 40,
+      "y": 0,
+      "kind": "AG direği"
+    },
+    {
+      "id": "D2",
+      "x": 85,
+      "y": 0,
+      "kind": "AG direği"
+    },
+    {
+      "id": "A1",
+      "x": 85,
+      "y": 20,
+      "kind": "Abone"
+    }
+  ],
+  "edges": [
+    {
+      "id": "L1",
+      "start": "TR1",
+      "end": "D1",
+      "cable": "DEMO-AG",
+      "layer": "AG"
+    },
+    {
+      "id": "L2",
+      "start": "D1",
+      "end": "D2",
+      "cable": "DEMO-AG",
+      "layer": "AG"
+    },
+    {
+      "id": "L3",
+      "start": "D2",
+      "end": "A1",
+      "cable": "DEMO-ABONE",
+      "layer": "AG"
+    }
+  ],
+  "expected_quantities": {
+    "DEMO-AG": 85,
+    "DEMO-ABONE": 20
+  }
+}
