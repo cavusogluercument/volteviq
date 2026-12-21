@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "name": "Çatı GES 11 kWp",
+  "series": 10,
+  "strings": 2,
+  "module_w": 550,
+  "voc": 49.5,
+  "vmp": 41.5,
+  "voc_coeff": -0.0028,
+  "vmp_coeff": -0.0035,
+  "cold_c": -10,
+  "hot_c": 70,
+  "inverter_kw": 10,
+  "max_dc_v": 600,
+  "mppt_min": 200,
+  "mppt_max": 550,
+  "irradiation": 1500,
+  "performance_ratio": 0.8,
+  "expected": {
+    "modules": 20,
+    "dc_kwp": 11,
+    "annual_kwh": 13200,
+    "voltage_screen_pass": true
+  },
+  "limitations": "Synthetic equipment and plane-of-array irradiation; no MPPT current, clipping, shading or structural checks."
+}
