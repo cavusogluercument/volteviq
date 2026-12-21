@@ -100,3 +100,6 @@ Not certified engineering or statutory payment software. Official TEDAŞ/ÇŞİD
 
 ### Local workspace revisions
 `workspace.py` provides SQLite revision storage, caller-supplied role checks, optimistic concurrency and local backups. [Example](examples/field_workspace.json) · [Turkish lesson](docs/academy/23-workspace-tr.md). No authentication or hosted cloud service is implemented.
+
+### Project import validation
+`project_validation.py` checks bounded JSON imports and network schemas. [Example](examples/field_validation.json) · [Turkish lesson](docs/academy/24-validation-tr.md). Not a security audit or engineering certification.
