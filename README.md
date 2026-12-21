@@ -183,3 +183,8 @@ Integrated geometry, estimate, procurement, approved period payment and provisio
 
 ## Release candidate preparation
 Source version: `1.0.0-rc.1`. [Release notes and gates](docs/RELEASE_RC1.md). No stable release or certification is claimed. Repository slug remains `voltrivex`.
+
+## Verified CI artifacts
+- [Python tests — passed](https://github.com/cavusogluercument/voltrivex/actions/runs/50712270062)
+- [Windows source distribution — passed](https://github.com/cavusogluercument/voltrivex/actions/runs/50712270073/artifacts/17401046625)
+- [Expanded screenshot archive — passed](https://github.com/cavusogluercument/voltrivex/actions/runs/50712181941/artifacts/17401146037) (earlier commit; individual images not inspected or committed).
