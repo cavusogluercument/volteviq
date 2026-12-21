@@ -1,0 +1,57 @@
+{
+  "synthetic": true,
+  "nodes": [
+    {
+      "id": "D1",
+      "x": 0,
+      "y": 0,
+      "kind": "pole"
+    },
+    {
+      "id": "D2",
+      "x": 60,
+      "y": 0,
+      "kind": "pole"
+    },
+    {
+      "id": "D3",
+      "x": 100,
+      "y": 0,
+      "kind": "pole"
+    }
+  ],
+  "edges": [
+    {
+      "id": "L1",
+      "start": "D1",
+      "end": "D2",
+      "cable": "C"
+    },
+    {
+      "id": "L2",
+      "start": "D2",
+      "end": "D3",
+      "cable": "C"
+    }
+  ],
+  "catalog": {
+    "DEMO-C": {
+      "unit": "m",
+      "description": "Örnek kablo",
+      "unit_price": 100
+    },
+    "DEMO-P": {
+      "unit": "adet",
+      "description": "Örnek direk",
+      "unit_price": 5000
+    }
+  },
+  "node_codes": {
+    "pole": "DEMO-P"
+  },
+  "cable_codes": {
+    "C": "DEMO-C"
+  },
+  "allowance_percent": 5,
+  "expected_total": 25500
+}
