@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "name": "Factory cable tray route",
+  "nodes": [
+    {
+      "id": "A",
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    {
+      "id": "B",
+      "x": 0,
+      "y": 0,
+      "z": 5
+    },
+    {
+      "id": "C",
+      "x": 30,
+      "y": 0,
+      "z": 5
+    },
+    {
+      "id": "D",
+      "x": 30,
+      "y": 20,
+      "z": 5
+    },
+    {
+      "id": "E",
+      "x": 30,
+      "y": 20,
+      "z": 2
+    }
+  ],
+  "segments": [
+    {
+      "id": "1",
+      "start": "A",
+      "end": "B",
+      "material": "DEMO-TRAY"
+    },
+    {
+      "id": "2",
+      "start": "B",
+      "end": "C",
+      "material": "DEMO-TRAY"
+    },
+    {
+      "id": "3",
+      "start": "C",
+      "end": "D",
+      "material": "DEMO-TRAY"
+    },
+    {
+      "id": "4",
+      "start": "D",
+      "end": "E",
+      "material": "DEMO-TRAY"
+    }
+  ],
+  "expected_total_m": 57
+}
