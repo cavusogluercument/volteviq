@@ -171,3 +171,6 @@ Editable drawing geometry, validated network JSON upload, cable allowance, node 
 
 ### Volteviq Cost & Estimation
 User CSV price catalog, takeoff JSON import, unit matching, VAT, unit cost analysis and CSV/XLSX/JSON estimate exports. Official catalogues and estimate PDF export are not bundled; tests pending verification.
+
+### Volteviq Progress Payment
+Estimate JSON import, editable field measurements, approved-only payment calculation, period totals, VAT/deduction and CSV/XLSX/PDF/JSON exports. Approval references are self-reported, not authenticated. No statutory payment certificate, automatic final account integration or runtime verification yet.
