@@ -159,3 +159,6 @@ Volteviq is the new product name. The existing GitHub repository slug remains `v
 
 ### Volteviq Building Designer
 Editable residential circuit schedule with installed power, current, point counts, cable route quantities, formula explanations and CSV/JSON exports. The example is synthetic. Architectural CAD placement, protection sizing and official compliance are not implemented. Runtime verification pending.
+
+### Volteviq Panel Designer
+Editable MCC motor schedule, aggregate active/reactive/apparent power, balanced line current, theoretical compensation and CSV/JSON export. Assumes simultaneous balanced sinusoidal inductive loads. No component sizing, panel layout, starting or protection coordination; runtime verification pending.
