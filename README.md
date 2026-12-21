@@ -5,7 +5,7 @@
 [![Python tests](https://github.com/cavusogluercument/volteviq/actions/workflows/tests.yml/badge.svg)](https://github.com/cavusogluercument/volteviq/actions/workflows/tests.yml)
 [![Windows distribution](https://github.com/cavusogluercument/volteviq/actions/workflows/windows.yml/badge.svg)](https://github.com/cavusogluercument/volteviq/actions/workflows/windows.yml)
 
-[Release candidates](https://github.com/cavusogluercument/volteviq/releases) · [Screenshot gallery](docs/SCREENSHOTS.md) · [Türkçe kullanım kılavuzu](docs/USER_GUIDE_TR.md) · [English guide](docs/USER_GUIDE_EN.md)
+[Download v1.0.0-rc.3](https://github.com/cavusogluercument/volteviq/releases/tag/v1.0.0-rc.3) · [Screenshot gallery](docs/SCREENSHOTS.md) · [Türkçe kullanım kılavuzu](docs/USER_GUIDE_TR.md) · [English guide](docs/USER_GUIDE_EN.md)
 
 **Version: 1.0.0-rc.3** — open-source evaluation and education software, not a certified engineering or construction-payment product.
 

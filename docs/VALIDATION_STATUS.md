@@ -15,6 +15,14 @@ capture including CAD drawing/import/export/undo checks before it creates a
 prerelease. See [Actions](https://github.com/cavusogluercument/volteviq/actions)
 for current results.
 
+## Published RC3 evidence
+- Release source commit `c6cdd90b83fcf2c6f54d558c802a19cb088c02a8`.
+- [Python tests](https://github.com/cavusogluercument/volteviq/actions/runs/50715175804): 111 tests passed.
+- [Windows distribution](https://github.com/cavusogluercument/volteviq/actions/runs/50715175774): passed; the downloaded source ZIP was inspected for integrity, version, installation scripts and 27 PNGs.
+- [Screenshot CI](https://github.com/cavusogluercument/volteviq/actions/runs/50715175724): passed.
+- [Release gates](https://github.com/cavusogluercument/volteviq/actions/runs/50715175752): Linux, Windows, browser and publish all succeeded.
+- [Released prerelease v1.0.0-rc.3](https://github.com/cavusogluercument/volteviq/releases/tag/v1.0.0-rc.3) includes source ZIP, screenshot ZIP and SHA256SUMS.txt.
+
 ## Not verified / external acceptance
 - Clean Windows installation, signed standalone executable, complete accessibility and internationalization.
 - Independent electrical engineering/protection/regulatory review and official pricing.
