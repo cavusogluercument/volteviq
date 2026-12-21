@@ -25,6 +25,7 @@ Voltrivex; elektrik tesisatı, AG/OG şebeke, abone bağlantısı, metraj, keşi
 | Power | compensation.py, earthing.py, fault.py | Reactive power, isolated rod resistance and three-phase fault screening |
 | Automation | automation.py | PLC I/O inventory and module capacity planning |
 | Backup power | backup_power.py | Preliminary UPS and generator steady-state sizing |
+| EV charging | ev_charging.py | AC/DC charging demand and energy screening |
 | Solar | solar.py | PV voltage screening and yield estimate |
 | Cost | cost.py, catalog.py, ledger.py, final_account.py | Estimate, measurement ledger, payment reconciliation |
 | Reports | reports.py, xlsx_report.py, pdf_report.py | CSV, Excel, PDF |
@@ -51,11 +52,11 @@ Test source files and a CI workflow are present; passing results have not been i
 
 ## Applied field cases / Saha senaryoları
 
-15 synthetic examples of a planned 30: AG network, underground trench, OG overhead route, transformer, subscriber, apartment, office lighting, street lighting, motor panel, compensation, rooftop PV, earthing, short circuit, PLC pump station, backup power. These are educational scenarios, not actual approved field projects.
+16 synthetic examples of a planned 30: AG network, underground trench, OG overhead route, transformer, subscriber, apartment, office lighting, street lighting, motor panel, compensation, rooftop PV, earthing, short circuit, PLC pump station, backup power, EV charging. These are educational scenarios, not actual approved field projects.
 
 ## Academy / Eğitim
 
-Ten Turkish lessons of a planned 20 cover building, indoor lighting, street lighting, motor panels, compensation, solar, earthing, short circuit, automation and backup power. Each explains concepts, formulas, assumptions, field workflow, common mistakes and exercises. In-app contextual lessons are planned.
+Eleven Turkish lessons of a planned 20 cover building, indoor lighting, street lighting, motor panels, compensation, solar, earthing, short circuit, automation, backup power and EV charging. Each explains concepts, formulas, assumptions, field workflow, common mistakes and exercises. In-app contextual lessons are planned.
 
 ## Roadmap / Yol haritası
 
