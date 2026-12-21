@@ -141,3 +141,6 @@ Version 0.9.0-beta.1 is a release candidate, not a published stable release. See
 - [Chromium screenshot archive — successful capture](https://github.com/cavusogluercument/voltrivex/actions/runs/50707615479)
 - [Python and Streamlit tests — successful CI](https://github.com/cavusogluercument/voltrivex/actions/runs/50707935722)
 Artifacts are available on the run pages while retained by GitHub. Windows installation and individual image inspection remain unverified.
+
+### Single-line diagram prototype
+`single_line.single_line(nodes, edges, source)` generates an SVG block diagram of a connected radial network, with escaped node and cable labels. It is a preliminary topology view, not an IEC symbol library or approved electrical drawing. Studio integration and browser verification are pending.
