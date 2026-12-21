@@ -43,16 +43,61 @@ jobs:
             sleep 1
           done
           python scripts/capture_screenshots.py
-          test "$(find screenshots -maxdepth 1 -name '*.png' | wc -l)" -eq 27
+          test "$(find screenshots -maxdepth 1 -name '*.png' | wc -l)" -eq 29
           python -m zipfile -c volteviq-screenshots.zip screenshots/*.png
       - uses: actions/upload-artifact@v4
         with:
           name: release-screenshots
           path: volteviq-screenshots.zip
           if-no-files-found: error
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt "pyinstaller>=6,<7" playwright
+      - run: python -m playwright install chromium
+      - run: python packaging/build_desktop.py
+      - name: Build setup executable
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $nsis = Join-Path ${env:ProgramFiles(x86)} "NSIS\makensis.exe"
+          if (-not (Test-Path $nsis)) {
+            choco install nsis -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw "NSIS install failed" }
+          }
+          $version = (Get-Content VERSION -Raw).Trim()
+          $payload = (Resolve-Path "dist/Volteviq").Path
+          $output = Join-Path (Resolve-Path "dist").Path "Volteviq-Setup.exe"
+          & $nsis "/DVERSION=$version" "/DPAYLOAD=$payload" "/DOUTPUT=$output" "packaging/installer.nsi"
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path $output)) { throw "Installer build failed" }
+      - name: Install, exercise frozen UI, and uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $target = Join-Path $env:RUNNER_TEMP "volteviq-smoke-install"
+          $setup = (Resolve-Path "dist/Volteviq-Setup.exe").Path
+          $proc = Start-Process -FilePath $setup -ArgumentList @("/S", "/D=$target") -Wait -PassThru
+          if ($proc.ExitCode -ne 0) { throw "Installer failed" }
+          $exe = Join-Path $target "Volteviq.exe"
+          if (-not (Test-Path $exe)) { throw "Installed executable missing" }
+          python packaging/smoke_desktop.py $exe
+          if ($LASTEXITCODE -ne 0) { throw "Installed executable smoke test failed" }
+          $uninstall = Join-Path $target "Uninstall.exe"
+          $unproc = Start-Process -FilePath $uninstall -ArgumentList @("/S", "_?=$target") -Wait -PassThru
+          if ($unproc.ExitCode -ne 0 -or (Test-Path $exe)) { throw "Uninstall failed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: dist/Volteviq-Setup.exe
+          if-no-files-found: error
   publish:
     if: github.ref == 'refs/heads/main'
-    needs: [validate, browser]
+    needs: [validate, browser, desktop]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -61,6 +106,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: release-screenshots
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-installer
       - name: Package and publish candidate
         env:
           GH_TOKEN: ${{ github.token }}
@@ -74,6 +122,6 @@ jobs:
             exit 0
           fi
           git archive --format=zip --prefix="volteviq-$version/" --output="volteviq-$version-windows-source.zip" HEAD
-          sha256sum "volteviq-$version-windows-source.zip" volteviq-screenshots.zip > SHA256SUMS.txt
+          sha256sum "volteviq-$version-windows-source.zip" volteviq-screenshots.zip Volteviq-Setup.exe > SHA256SUMS.txt
           gh release create "$tag" --target "$GITHUB_SHA" --title "Volteviq Studio $tag" --prerelease --notes-file docs/RELEASE_NOTES.md \
-            "volteviq-$version-windows-source.zip" volteviq-screenshots.zip SHA256SUMS.txt
+            "volteviq-$version-windows-source.zip" volteviq-screenshots.zip Volteviq-Setup.exe SHA256SUMS.txt

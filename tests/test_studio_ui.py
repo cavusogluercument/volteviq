@@ -45,3 +45,11 @@ class StudioUITests(unittest.TestCase):
                     next(w for w in app.button if w.label=="Değerlendir / Grade").click().run()
                     self.assertFalse(app.exception)
                     self.assertTrue(any(m.label=="Puan / Score" for m in app.metric))
+
+    def test_commercial_pages(self):
+        app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
+        for page in ("Poz kütüphanesi","CAD aktarımı","Doğrulama merkezi"):
+            with self.subTest(page=page):
+                next(w for w in app.radio if w.label=="Modüller").set_value(page).run()
+                self.assertFalse(app.exception)
+                self.assertFalse(app.error)

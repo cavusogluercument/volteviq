@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.4 — commercial-readiness candidate
+- Local versioned CSV/XLSX price imports with provenance.
+- Metric DXF exchange, optional licensed DWG conversion and neutral TPRO export workflow.
+- 13 numerical benchmarks and external reviewer dossier.
+- Gated Windows frozen EXE installer build and smoke workflow.
+
+
 ## 1.0.0-rc.3 — release candidate
 - Complete Volteviq branding across Studio, CAD, Academy, guides and Windows packaging.
 - Preserve the existing SQLite registry after renaming, with an optional data directory.

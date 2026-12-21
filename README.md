@@ -5,11 +5,20 @@
 [![Python tests](https://github.com/cavusogluercument/volteviq/actions/workflows/tests.yml/badge.svg)](https://github.com/cavusogluercument/volteviq/actions/workflows/tests.yml)
 [![Windows distribution](https://github.com/cavusogluercument/volteviq/actions/workflows/windows.yml/badge.svg)](https://github.com/cavusogluercument/volteviq/actions/workflows/windows.yml)
 
-[Download v1.0.0-rc.3](https://github.com/cavusogluercument/volteviq/releases/tag/v1.0.0-rc.3) · [Screenshot gallery](docs/SCREENSHOTS.md) · [Türkçe kullanım kılavuzu](docs/USER_GUIDE_TR.md) · [English guide](docs/USER_GUIDE_EN.md)
+[Release candidates](https://github.com/cavusogluercument/volteviq/releases) · [Screenshot gallery](docs/SCREENSHOTS.md) · [Türkçe kullanım kılavuzu](docs/USER_GUIDE_TR.md) · [English guide](docs/USER_GUIDE_EN.md)
 
-**Version: 1.0.0-rc.3** — open-source evaluation and education software, not a certified engineering or construction-payment product.
+**Version: 1.0.0-rc.4** — open-source evaluation and education software, not a certified engineering or construction-payment product.
 
 Volteviq; elektrik tesisatı, AG/OG şebeke, abone bağlantısı, metraj, keşif, yeşil defter, hakediş ve uygulamalı mühendislik eğitimi için geliştirilmiş bir ön tasarım çalışma alanıdır.
+
+## Commercial readiness / Ticari hazırlık
+
+[Current capabilities and external gates](docs/COMMERCIAL_READINESS.md) · [Independent acceptance dossier](docs/INDEPENDENT_ACCEPTANCE.md)
+
+- Local, versioned TEDAŞ/YFK CSV/XLSX catalogue import with provenance (licensed data must be supplied by the user).
+- DXF geometry exchange and optional licensed DWG conversion; native TPRO files are not supported.
+- Benchmark evidence: 13 numerical cases; not an independent engineer approval.
+- Windows EXE setup and installed-app smoke test are release gates.
 
 ## Workspaces / Modüller
 
@@ -36,7 +45,7 @@ Additional library-level calculation engines cover transformer demand, lighting,
 | **CAD sketch editor** | **Cost and estimation** |
 | ![CAD editor](screenshots/27-cad.png) | ![Cost workspace](screenshots/23-studio.png) |
 
-[View all 27 real screenshots](docs/SCREENSHOTS.md). Data shown is synthetic.
+[View the application gallery (RC3 baseline; RC4 captures in release)](docs/SCREENSHOTS.md). Data shown is synthetic.
 
 ## Quick start / Kurulum
 
@@ -54,7 +63,7 @@ It exchanges JSON files with Studio workflows; there is no live CAD/Studio synch
 
 ### Windows
 
-Download the source distribution from [Releases](https://github.com/cavusogluercument/volteviq/releases), or use the repository source. Extract to a permanent directory, install Python 3.12, review and run `install.ps1` in PowerShell and open the Volteviq Studio desktop shortcut or `start.cmd`. Internet is required for dependencies. This is **not** a standalone EXE or MSI installer.
+Download the source distribution from [Releases](https://github.com/cavusogluercument/volteviq/releases), or use the repository source. Extract to a permanent directory, install Python 3.12, review and run `install.ps1` in PowerShell and open the Volteviq Studio desktop shortcut or `start.cmd`. Internet is required for dependencies. The source archive is not an installer. RC4 release publication requires a separately built, smoke-tested Windows Setup EXE.
 
 ### Local data
 
@@ -66,7 +75,7 @@ Existing `~/.voltrivex/projects.db` is reused after the brand change. New instal
 python -m unittest discover -s tests -v
 ```
 
-Python and Windows Actions run the test suite. The screenshot workflow launches the application and captures 26 Studio pages plus CAD; the script exercises calculated examples, quiz submission, CAD drawing, undo/redo and JSON round trip. The release workflow gates candidate publishing on Linux, Windows and browser checks.
+Python and Windows Actions run the test suite. The screenshot workflow launches the application and captures 28 Studio pages plus CAD; the script exercises calculated examples, quiz submission, CAD drawing, undo/redo and JSON round trip. The release workflow gates candidate publishing on Linux, Windows and browser checks.
 
 - [Validation status](docs/VALIDATION_STATUS.md)
 - [Release notes](docs/RELEASE_NOTES.md) and [changelog](CHANGELOG.md)
@@ -75,8 +84,9 @@ Python and Windows Actions run the test suite. The screenshot workflow launches 
 
 ## Important limitations / Sınırlar
 
-All engineering results are preliminary. Synthetic prices are not official TEDAŞ/ÇŞİDB catalogs. TPRO/DWG, full BIM, authenticated approvals, production SCADA, complete UI localization, LLM and a standalone installer are not implemented or verified. Qualified independent engineering, regulatory, protection and acceptance checks are essential before real-world use. Trademark clearance has not been established.
+All engineering results are preliminary. Synthetic prices are not official TEDAŞ/ÇŞİDB catalogs; authorised user files may be imported locally. Native TPRO/DWG, full BIM, authenticated approvals, production SCADA, complete UI localization and LLM are not implemented or verified. Windows Setup EXE is unsigned. Qualified independent engineering, regulatory, protection and acceptance checks are essential before real-world use. Trademark clearance has not been established.
 
 ## License
 
 [MIT](LICENSE) · Copyright 2026 Ercüment Çavuşoğlu.
+

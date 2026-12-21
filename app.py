@@ -1,4 +1,5 @@
 import streamlit as st
+import json
 from pathlib import Path
 from projects import ProjectStore, project_db_path
 from design import analyze_network
@@ -9,7 +10,7 @@ import pandas as pd
 from io import StringIO, BytesIO
 from core import load_current, voltage_drop, parabolic_sag
 from cost import summarize
-from catalog import import_catalog
+from catalog_studio import render_catalog
 from ledger import build_payment
 from final_account import reconcile
 from reports import export_payment
@@ -27,14 +28,20 @@ from estimate_studio import render_estimate
 from payment_studio import render_payment
 from academy_quiz import render_quiz
 from engineering_review import render_review
+from cad_exchange_studio import render_exchange
+from validation_suite import render_validation
 
 st.set_page_config(page_title="Volteviq Studio", layout="wide")
 st.title("Volteviq Studio")
 st.caption("v" + Path(__file__).with_name("VERSION").read_text(encoding="utf-8").strip() + " • Ön tasarım ve hesaplama prototipi")
 mode=st.sidebar.radio("Kullanıcı seviyesi",["Başlangıç","Mühendis","Uzman"])
-page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı","GIS güzergahı","Otomatik metraj","Poz ve keşif","Saha hakedişi","Academy sınavı","Mühendislik kontrolü"])
+page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı","GIS güzergahı","Otomatik metraj","Poz ve keşif","Saha hakedişi","Academy sınavı","Mühendislik kontrolü","CAD aktarımı","Doğrulama merkezi"])
 try:
-    if page=="Academy sınavı":
+    if page=="Doğrulama merkezi":
+        render_validation()
+    elif page=="CAD aktarımı":
+        render_exchange()
+    elif page=="Academy sınavı":
         render_quiz()
     elif page=="Mühendislik kontrolü":
         render_review()
@@ -118,12 +125,7 @@ try:
         st.metric("Yaklaşık sehim (m)",f"{parabolic_sag(l,w,h):.3f}")
         st.warning("Eş seviyeli mesnetler için ön hesap; buz, rüzgar ve sıcaklık dahil değildir.")
     elif page=="Poz kütüphanesi":
-        uploaded=st.file_uploader("CSV fiyat listesi",type=["csv"])
-        if uploaded:
-            catalog=import_catalog(StringIO(uploaded.getvalue().decode("utf-8-sig")))
-            st.dataframe(pd.DataFrame.from_dict(catalog,orient="index"))
-            st.session_state["catalog"]=catalog
-        st.caption("Resmi fiyat listesi dahil değildir.")
+        render_catalog()
     elif page=="Yeşil defter":
         st.header("Dönemsel imalat kayıtları")
         planned=st.number_input("Onaylı miktar",min_value=0.0,value=100.0)
@@ -142,7 +144,11 @@ try:
         st.metric("Kalan brüt tutar",str(result["balance"]))
     else:
         catalog=st.session_state.get("catalog",{})
-        default=[dict(code=k,planned=0.0,previous=0.0,cumulative=0.0,unit_price=float(v["unit_price"])) for k,v in catalog.items()] or [dict(code="DEMO-01",planned=100.0,previous=20.0,cumulative=50.0,unit_price=10.0)]
+        provenance=st.session_state.get("catalog_meta")
+        if provenance:
+            st.caption(f"Katalog: {provenance['source']} / {provenance['effective']} • kullanıcı beyanı")
+            st.download_button("Katalog kaynak kaydı",json.dumps(provenance,ensure_ascii=False),"catalog-provenance.json","application/json")
+        default=[dict(code=k,planned=0.0,previous=0.0,cumulative=0.0,unit_price=float(v["unit_price"])) for k,v in list(catalog.items())[:10]] or [dict(code="DEMO-01",planned=100.0,previous=20.0,cumulative=50.0,unit_price=10.0)]
         rows=st.data_editor(pd.DataFrame(default),num_rows="dynamic",key="payment_rows")
         vat=st.number_input("KDV (%)",0.0,100.0,0.0)
         deduction=st.number_input("Kesinti (%)",0.0,100.0,0.0)

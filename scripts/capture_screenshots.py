@@ -13,7 +13,7 @@ PAGES = ["Proje merkezi", "Şebeke çizimi", "Elektrik hesapları", "Mekanik",
          "3D metraj", "İhale", "Proje rehberi", "Academy", "AG/OG Designer",
          "Abone bağlantısı", "Bina tasarımı", "Pano tasarımı", "GIS güzergahı",
          "Otomatik metraj", "Poz ve keşif", "Saha hakedişi", "Academy sınavı",
-         "Mühendislik kontrolü"]
+         "Mühendislik kontrolü", "CAD aktarımı", "Doğrulama merkezi"]
 CALCULATE = set(PAGES[8:14])
 
 def capture_cad(page):
@@ -78,6 +78,22 @@ def main():
             elif name == "Poz kütüphanesi":
                 page.locator('input[type=file]').set_input_files(str(ROOT / "examples/unit_prices.csv"))
                 page.wait_for_timeout(1000)
+                page.get_by_role("button",name="Doğrula ve kataloğu kaydet").click()
+                expect(page.get_by_text("2 poz yerel kataloğa kaydedildi.",exact=True)).to_be_visible(timeout=30000)
+            elif name == "CAD aktarımı":
+                import ezdxf
+                with TemporaryDirectory() as tmp:
+                    f=Path(tmp)/"example.dxf"
+                    doc=ezdxf.new("R2013");doc.units=6
+                    doc.layers.new("CABLE")
+                    doc.modelspace().add_line((0,0),(50,0),dxfattribs={"layer":"CABLE"})
+                    doc.modelspace().add_line((50,0),(50,40),dxfattribs={"layer":"CABLE"})
+                    doc.saveas(f)
+                    page.locator('input[type=file]').set_input_files(str(f))
+                    page.get_by_role("button",name="Geometriyi incele").click()
+                    expect(page.get_by_text("Desteklenen çizgiler",exact=True)).to_be_visible(timeout=30000)
+            elif name == "Doğrulama merkezi":
+                expect(page.get_by_text("13/13",exact=True)).to_be_visible(timeout=30000)
             elif name == "Academy sınavı":
                 page.get_by_role("button", name="Değerlendir / Grade").click()
                 expect(page.get_by_text("Puan / Score", exact=True)).to_be_visible(timeout=30000)
@@ -88,7 +104,7 @@ def main():
             main = page.get_by_test_id("stMain")
             if main.count():
                 main.evaluate("(e) => {e.scrollTop = 0}")
-            page.screenshot(path=str(OUT / f"{i:02d}-studio.png"), full_page=True)
+            page.screenshot(path=str(OUT / f"{(i if i<=26 else i+1):02d}-studio.png"), full_page=True)
             print(f"Captured {i:02d}: {name}", flush=True)
         capture_cad(page)
         print("Captured 27: CAD (drawing, undo/redo and import/export passed)", flush=True)

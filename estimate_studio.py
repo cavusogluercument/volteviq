@@ -29,17 +29,23 @@ def render_estimate():
     st.header("Volteviq Cost & Estimation")
     st.caption("Kullanıcı fiyatları; resmi tarife veya ihale onayı değildir.")
     try:
-        source=st.text_input("Fiyat kaynağı / yıl",value="DEMO")
-        file=st.file_uploader("Poz CSV (code,description,unit,unit_price)",type=["csv"])
+        active=st.session_state.get("catalog")
+        active_meta=st.session_state.get("catalog_meta")
+        use_active=st.checkbox("Aktif yerel kataloğu kullan",value=bool(active and active_meta),disabled=not (active and active_meta))
+        source=st.text_input("Fiyat kaynağı / yıl",value="DEMO",disabled=use_active)
+        file=st.file_uploader("Poz CSV (code,description,unit,unit_price)",type=["csv"],disabled=use_active)
         raw=file.getvalue() if file else b"code,description,unit,unit_price\nDEMO-C,Cable,m,100\nDEMO-P,Pole,adet,5000\n"
         if len(raw)>2_000_000: raise ValueError("CSV too large")
-        catalog=import_catalog(StringIO(raw.decode("utf-8-sig")))
+        catalog=active if use_active else import_catalog(StringIO(raw.decode("utf-8-sig")))
+        provenance=active_meta if use_active else {"source":source,"verification":"unverified"}
+        if use_active:
+            st.caption(f"Aktif kaynak: {provenance['source']} / {provenance['effective']}")
         takeoff=st.file_uploader("Metraj JSON",type=["json"])
         if takeoff:
             raw=takeoff.getvalue()
             if len(raw)>2_000_000: raise ValueError("JSON too large")
             items=[{k:x[k] for k in ("code","unit","quantity")} for x in json.loads(raw)["items"]]
-        else: items=[dict(code=k,unit=v["unit"],quantity=1.) for k,v in catalog.items()]
+        else: items=[dict(code=k,unit=v["unit"],quantity=1.) for k,v in list(catalog.items())[:10]]
         edited=st.data_editor(pd.DataFrame(items),num_rows="dynamic",key="estimate_items")
         vat=st.number_input("KDV (%)",min_value=0.,max_value=100.,value=0.)
         result=estimate_rows(edited.to_dict("records"),catalog,vat)
@@ -52,9 +58,9 @@ def render_estimate():
         out=BytesIO()
         with pd.ExcelWriter(out,engine="openpyxl") as writer:
             clean.to_excel(writer,index=False,sheet_name="Kesif")
-            pd.DataFrame([{"source":safe_cell(source),"subtotal":str(result["subtotal"]),"vat":str(result["vat"]),"total":str(result["total"])}]).to_excel(writer,index=False,sheet_name="Ozet")
+            pd.DataFrame([{"source":safe_cell(provenance["source"]),"catalog_snapshot":safe_cell(provenance.get("snapshot_id","")),"effective":safe_cell(provenance.get("effective","")),"subtotal":str(result["subtotal"]),"vat":str(result["vat"]),"total":str(result["total"])}]).to_excel(writer,index=False,sheet_name="Ozet")
         st.download_button("Keşif Excel",out.getvalue(),"estimate.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
-        st.download_button("Keşif JSON",json.dumps(dict(source=source,**result),default=str,ensure_ascii=False),"estimate.json","application/json")
+        st.download_button("Keşif JSON",json.dumps(dict(source=provenance["source"],catalog_provenance=provenance,**result),default=str,ensure_ascii=False),"estimate.json","application/json")
     except (ValueError,KeyError,TypeError,ArithmeticError,AttributeError) as exc: st.error(str(exc))
     st.subheader("Birim fiyat analizi")
     fields={k:st.number_input(k,min_value=0.,value=0.,key="analysis_"+k) for k in ("material","labor","equipment","transport")}

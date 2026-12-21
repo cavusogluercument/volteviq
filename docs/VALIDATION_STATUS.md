@@ -1,3 +1,9 @@
+# RC4 validation status
+
+- 123 local unit/UI tests passed; 13 fixed benchmark cases passed.
+- Full release gates: see Actions. No claim of independent certification.
+- See [commercial readiness](COMMERCIAL_READINESS.md) and [external reviewer dossier](INDEPENDENT_ACCEPTANCE.md).
+
 # Validation status
 
 Volteviq is a release candidate. Passing software tests does not certify design
@@ -30,3 +36,4 @@ for current results.
 - Independent GIS/engineering software interoperability and formal site acceptance.
 
 No stable or production-ready designation is claimed.
+

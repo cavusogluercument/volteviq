@@ -1,3 +1,13 @@
+# RC4 readiness and release checks
+
+- [x] Implement local versioned catalogue import.
+- [x] Implement DXF metric geometry exchange and licensed converter adapter.
+- [x] 13 numerical benchmarks and 123 local unit/UI tests passed.
+- [ ] Windows installed app and release gate: see current GitHub Actions.
+- [ ] Independent reviewer sign-off; official dataset rights and native TPRO/DWG fidelity.
+
+RC3 historical evidence follows.
+
 # Release checklist
 
 - [x] RC2 Python and Windows CI succeeded; RC2 screenshot archive reviewed.
@@ -8,3 +18,4 @@
 - [ ] Clean Windows installation and independent engineering/regulatory acceptance.
 
 This is a release candidate; stable production approval is outside these software test gates.
+
