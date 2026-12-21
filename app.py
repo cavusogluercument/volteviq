@@ -20,14 +20,17 @@ from smart_ui import render_guide, render_academy
 from network_studio import render_network
 from connection_studio import render_connection
 from building_studio import render_building
+from panel_studio import render_panel
 
 st.set_page_config(page_title="Volteviq Studio", layout="wide")
 st.title("Volteviq Studio")
 st.caption("v0.5 development • Ön tasarım ve hesaplama prototipi")
 mode=st.sidebar.radio("Kullanıcı seviyesi",["Başlangıç","Mühendis","Uzman"])
-page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı"])
+page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı"])
 try:
-    if page=="Bina tasarımı":
+    if page=="Pano tasarımı":
+        render_panel()
+    elif page=="Bina tasarımı":
         render_building()
     elif page=="Abone bağlantısı":
         render_connection()
