@@ -180,3 +180,6 @@ Integrated geometry, estimate, procurement, approved period payment and provisio
 
 ### Application screenshots
 [25-image capture index](docs/SCREENSHOTS.md) · [Screenshot workflow and artifacts](https://github.com/cavusogluercument/voltrivex/actions/workflows/screenshots.yml). Expanded capture pending verification; images are not yet committed to the repository.
+
+## Release candidate preparation
+Source version: `1.0.0-rc.1`. [Release notes and gates](docs/RELEASE_RC1.md). No stable release or certification is claimed. Repository slug remains `voltrivex`.
