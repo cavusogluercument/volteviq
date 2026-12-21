@@ -1,4 +1,4 @@
-# Voltrivex Studio — Kullanım kılavuzu
+# Volteviq Studio — Kullanım kılavuzu
 ## Kurulum
 Python 3.12 ile proje dizininde `python -m pip install -r requirements.txt` ve `python -m streamlit run app.py` çalıştırın.
 ## İlk proje

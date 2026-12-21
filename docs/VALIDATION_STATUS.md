@@ -1,17 +1,24 @@
-# Volteviq release validation
+# Validation status
 
-Release gate: do not declare production readiness from unit tests alone.
+Volteviq is a release candidate. Passing software tests does not certify design
+results, field measurements or statutory payment calculations.
 
-- Python and Windows CI must pass on the release commit.
-- Recent workspace smoke tests must pass; manual browser interaction and exports must be checked separately.
-- Verify CAD JSON round trip, KML/GeoJSON in independent viewers, spreadsheet and PDF output.
-- Verify user data preservation and installation on a clean Windows machine.
-- Independently review electrical calculations, protection, mechanical design and applicable standards with qualified engineers.
-- Verify actual screenshot artifacts and document unsupported features.
-- TPRO proprietary format, official price catalogues, authenticated approval, production BIM and statutory certificates remain unverified or unsupported.
-- Current status: validation in progress; no production release approval.
+## Verified baseline
+- RC2 source commit `8d2abf9486fdf26ea745bfa3d6d59448685283d7`: [Python CI](https://github.com/cavusogluercument/volteviq/actions/runs/50713886411) and [Windows CI](https://github.com/cavusogluercument/volteviq/actions/runs/50713886430) succeeded.
+- RC2 [Chromium capture](https://github.com/cavusogluercument/volteviq/actions/runs/50713866524) yielded 27 PNG images, downloaded and visually reviewed. Legacy branding in CAD and Academy was identified and corrected in RC3.
+- RC3 local Python/Streamlit suite: 111 tests passed.
+- RC3 local Chromium browser capture: all 26 Studio workspaces and standalone CAD captured; calculation examples, quiz submission, CAD draw, undo/redo and JSON import/export checks passed. [Gallery](SCREENSHOTS.md).
 
-## Verified CI evidence
-- RC source commit `091a641bc17965c995ab7c5faed792b069742249`: Python run 50712270062 and Windows run 50712270073 succeeded.
-- Expanded screenshot run 50712181941 succeeded on earlier commit bdbdabe058f21c25adba25702f31a5f3f64b0033; artifact 17401146037 exists. Individual PNG contents have not been inspected.
-- Windows source distribution artifact 17401046625 exists; clean installation remains unverified.
+## Candidate release gates
+The publish workflow requires passing Linux and Windows tests and the browser
+capture including CAD drawing/import/export/undo checks before it creates a
+prerelease. See [Actions](https://github.com/cavusogluercument/volteviq/actions)
+for current results.
+
+## Not verified / external acceptance
+- Clean Windows installation, signed standalone executable, complete accessibility and internationalization.
+- Independent electrical engineering/protection/regulatory review and official pricing.
+- TPRO/DWG, full BIM, authenticated approval and live SCADA.
+- Independent GIS/engineering software interoperability and formal site acceptance.
+
+No stable or production-ready designation is claimed.

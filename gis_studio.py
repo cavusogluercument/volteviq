@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from xml.etree.ElementTree import Element,SubElement,tostring
 import pandas as pd
+import matplotlib.pyplot as plt
 import streamlit as st
 from gis_route import route_report
 
@@ -28,8 +29,24 @@ def render_gis():
         points=edited[["longitude","latitude"]].values.tolist()
         report=route_report(points)
         st.metric("Yaklaşık hat uzunluğu (m)",round(report["length_m"],2))
-        st.map(edited,latitude="latitude",longitude="longitude")
-        st.line_chart(edited.set_index("longitude")["latitude"]) if edited["longitude"].is_unique and edited["longitude"].is_monotonic_increasing else None
+        offline, online = st.columns(2)
+        with offline:
+            st.subheader("Güzergah / Route")
+            fig, ax = plt.subplots(figsize=(5.2, 3.6))
+            ax.plot(edited["longitude"], edited["latitude"], "o-", color="#087f8c", linewidth=2)
+            for i, (lon, lat) in enumerate(points, 1):
+                ax.annotate(str(i), (lon, lat), xytext=(6, 7), textcoords="offset points")
+            ax.set_xlabel("Longitude (°)")
+            ax.set_ylabel("Latitude (°)")
+            ax.ticklabel_format(useOffset=False, style="plain")
+            ax.grid(alpha=.25)
+            fig.tight_layout()
+            st.pyplot(fig)
+            plt.close(fig)
+        with online:
+            st.subheader("Harita / Map")
+            st.map(edited,latitude="latitude",longitude="longitude",size=6,color="#087f8c",height=350)
+            st.caption("Harita altlığı internet bağlantısı gerektirebilir.")
         st.dataframe(pd.DataFrame({"Etap":range(1,len(points)),"Mesafe (m)":report["segments_m"]}))
         st.write("Noktalar girilen sırayla bağlanır. Harita işaretçileri konumları gösterir; hat geometrisi dışa aktarılan dosyalarda bulunur.")
         st.download_button("GeoJSON",json.dumps(report["geojson"],ensure_ascii=False),"route.geojson","application/geo+json")

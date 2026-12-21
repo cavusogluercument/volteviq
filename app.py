@@ -1,6 +1,6 @@
 import streamlit as st
 from pathlib import Path
-from projects import ProjectStore
+from projects import ProjectStore, project_db_path
 from design import analyze_network
 from symbols import SYMBOLS, symbol_for
 from layers import LAYERS, visible_segments
@@ -30,7 +30,7 @@ from engineering_review import render_review
 
 st.set_page_config(page_title="Volteviq Studio", layout="wide")
 st.title("Volteviq Studio")
-st.caption("v1.0.0-rc.2 • Ön tasarım ve hesaplama prototipi")
+st.caption("v" + Path(__file__).with_name("VERSION").read_text(encoding="utf-8").strip() + " • Ön tasarım ve hesaplama prototipi")
 mode=st.sidebar.radio("Kullanıcı seviyesi",["Başlangıç","Mühendis","Uzman"])
 page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı","GIS güzergahı","Otomatik metraj","Poz ve keşif","Saha hakedişi","Academy sınavı","Mühendislik kontrolü"])
 try:
@@ -62,7 +62,7 @@ try:
         render_module(page)
     elif page=="Proje merkezi":
         st.header("Elektrik mühendisliği çalışma alanı")
-        store=ProjectStore(Path.home()/".voltrivex"/"projects.db")
+        store=ProjectStore(project_db_path())
         with st.form("new_project",clear_on_submit=True):
             name=st.text_input("Proje adı")
             kind=st.selectbox("Proje türü",["Bina","AG şebeke","OG şebeke","Abone bağlantısı","Hakediş"])

@@ -5,6 +5,8 @@ permissions:
 jobs:
   package:
     runs-on: windows-latest
+    env:
+      VOLTEVIQ_DATA_DIR: ${{ runner.temp }}/volteviq-test-data
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -12,8 +14,8 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
-      - run: git archive --format=zip --output=voltrivex-windows.zip HEAD
+      - run: git archive --format=zip --output=volteviq-windows.zip HEAD
       - uses: actions/upload-artifact@v4
         with:
-          name: voltrivex-windows
-          path: voltrivex-windows.zip
+          name: volteviq-windows
+          path: volteviq-windows.zip

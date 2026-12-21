@@ -12,7 +12,8 @@ def render_review():
     st.header("Engineering Review / Mühendislik kontrolü")
     labels=("Güç kW","Gerilim V","cosφ","Kablo A","Kesici A","Arıza kA","Kesme kA","Gerilim düşümü %","Sınır %")
     defaults=(30.,400.,.9,55.,63.,8.,6.,4.,3.)
-    values=[st.number_input(label,min_value=0.,value=value,key="review_"+str(i)) for i,(label,value) in enumerate(zip(labels,defaults))]
+    cols=st.columns(3)
+    values=[cols[i%3].number_input(label,min_value=0.,value=value,key="review_"+str(i)) for i,(label,value) in enumerate(zip(labels,defaults))]
     result=review(*values)
     st.metric("Akım / Current (A)",round(result["current_a"],2))
     explanations={"LOAD":"Yük akımı ≤ kesici anma akımı","CABLE":"Kesici anma akımı ≤ düzeltilmiş kablo kapasitesi","FAULT":"Beklenen arıza ≤ kesme kapasitesi","DROP":"Gerilim düşümü ≤ proje sınırı"}

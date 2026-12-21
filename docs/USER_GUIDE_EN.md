@@ -1,4 +1,4 @@
-# Voltrivex Studio — User guide
+# Volteviq Studio — User guide
 ## Installation
 Use Python 3.12. From the repository directory run `python -m pip install -r requirements.txt` and `python -m streamlit run app.py`.
 ## First project

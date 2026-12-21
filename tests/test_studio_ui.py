@@ -33,3 +33,15 @@ class StudioUITests(unittest.TestCase):
                     next(w for w in app.button if w.label=="Hesapla").click().run()
                     self.assertFalse(app.exception)
                     self.assertFalse(app.error)
+
+    def test_rc3_pages(self):
+        app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
+        for page in ("Academy sınavı","Mühendislik kontrolü"):
+            with self.subTest(page=page):
+                next(w for w in app.radio if w.label=="Modüller").set_value(page).run()
+                self.assertFalse(app.exception)
+                self.assertFalse(app.error)
+                if page=="Academy sınavı":
+                    next(w for w in app.button if w.label=="Değerlendir / Grade").click().run()
+                    self.assertFalse(app.exception)
+                    self.assertTrue(any(m.label=="Puan / Score" for m in app.metric))

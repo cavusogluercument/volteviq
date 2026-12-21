@@ -21,7 +21,7 @@ def render_guide(mode):
     else:
         st.info("Bağımsız hesap doğrulaması, standart kontrolü ve revizyon kaydı gereklidir.")
 def render_academy(mode):
-    st.header("Voltrivex Academy")
+    st.header("Volteviq Academy")
     lessons=sorted((ROOT/"docs"/"academy").glob("[0-9]*-tr.md"))
     if not lessons:
         st.warning("Eğitim dosyası bulunamadı"); return

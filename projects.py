@@ -1,7 +1,18 @@
 """Local SQLite project registry."""
+import os
 import sqlite3
 from contextlib import closing
 from pathlib import Path
+
+def project_db_path(home=None):
+    """Preserve the existing registry after the brand change; do not move it."""
+    override = os.environ.get("VOLTEVIQ_DATA_DIR")
+    if override:
+        return Path(override).expanduser() / "projects.db"
+    root = Path.home() if home is None else Path(home)
+    legacy = root / ".voltrivex" / "projects.db"
+    return legacy if legacy.is_file() else root / ".volteviq" / "projects.db"
+
 
 class ProjectStore:
     def __init__(self, path):
