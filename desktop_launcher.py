@@ -51,7 +51,8 @@ def main():
     # Keep CORS/XSRF protections enabled. Disable telemetry and source watching.
     sys.argv=["streamlit","run",str(root/"app.py"),"--server.address=127.0.0.1",
               f"--server.port={port}","--server.headless=true","--browser.gatherUsageStats=false",
-              "--server.fileWatcherType=none","--server.runOnSave=false"]
+              "--server.fileWatcherType=none","--server.runOnSave=false",
+              "--global.developmentMode=false"]
     return cli.main()
 
 if __name__=="__main__":
