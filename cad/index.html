@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voltrivex CAD</title>
+<style>body{font:16px system-ui;background:#101827;color:#eee;margin:20px}button,select{padding:9px;margin:4px}svg{width:100%;height:65vh;background:#f8fafc;touch-action:none}p{color:#b9c9dd}</style>
+<h1>Voltrivex CAD</h1><p>Izgaraya yakalama: 5 m. Taslak çizim, mühendislik onayı değildir.</p>
+<select id="mode"><option value="node">Nokta ekle</option><option value="edge">Hat bağla</option><option value="move">Nokta taşı</option><option value="delete">Nokta sil</option></select><button id="zoomIn">Yakınlaştır</button><button id="zoomOut">Uzaklaştır</button><button id="save">JSON indir</button>
+<svg id="canvas" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#cbd5e1"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/><g id="drawing"/></svg><p id="status"></p>
+<script>
+const svg=document.querySelector('#canvas'),g=document.querySelector('#drawing'),mode=document.querySelector('#mode'),status=document.querySelector('#status');
+let nodes=[],edges=[],next=1,selected=null,drag=null,zoom=1;
+const ns='http://www.w3.org/2000/svg';
+function el(tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);g.append(e);return e}
+function draw(){g.replaceChildren();let total=0;for(const e of edges){const a=nodes.find(n=>n.id===e.start),b=nodes.find(n=>n.id===e.end);el('line',{x1:a.x*5,y1:a.y*5,x2:b.x*5,y2:b.y*5,stroke:'#0891b2','stroke-width':3});total+=Math.hypot(a.x-b.x,a.y-b.y)}for(const n of nodes){el('circle',{cx:n.x*5,cy:n.y*5,r:8,fill:n.id===selected?'#ea580c':'#164e63','data-id':n.id});el('text',{x:n.x*5+10,y:n.y*5-10,fill:'#172033','pointer-events':'none'}).textContent=n.id}status.textContent=nodes.length+' nokta | '+edges.length+' hat | '+total.toFixed(2)+' m'}
+function pos(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return {x:Math.round(p.x/25)*5,y:Math.round(p.y/25)*5}}
+svg.addEventListener('pointerdown',e=>{const id=e.target.dataset.id;const p=pos(e);if(mode.value==='node'&&!id){if(!nodes.some(n=>n.x===p.x&&n.y===p.y))nodes.push({id:'N'+next++,...p})}else if(mode.value==='edge'&&id){if(selected&&selected!==id){if(!edges.some(a=>(a.start===selected&&a.end===id)||(a.end===selected&&a.start===id)))edges.push({id:'L'+next++,start:selected,end:id,cable:'DEMO-01'});selected=null}else selected=id}else if(mode.value==='move'&&id){drag=id;svg.setPointerCapture(e.pointerId)}else if(mode.value==='delete'&&id){nodes=nodes.filter(n=>n.id!==id);edges=edges.filter(a=>a.start!==id&&a.end!==id);selected=null}draw()});
+svg.addEventListener('pointermove',e=>{if(drag){const p=pos(e);if(!nodes.some(n=>n.id!==drag&&n.x===p.x&&n.y===p.y)){Object.assign(nodes.find(n=>n.id===drag),p);draw()}}});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,()=>drag=null);
+mode.onchange=()=>{selected=null;draw()};
+function setZoom(z){zoom=Math.max(.5,Math.min(4,z));svg.setAttribute('viewBox','0 0 '+800/zoom+' '+500/zoom)}
+document.querySelector('#zoomIn').onclick=()=>setZoom(zoom*1.25);document.querySelector('#zoomOut').onclick=()=>setZoom(zoom/1.25);
+document.querySelector('#save').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({nodes,edges},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='voltrivex-network.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};draw();
+</script></html>
