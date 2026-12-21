@@ -156,3 +156,6 @@ Studio provides subscriber type, demand, phase, voltage, power factor, route len
 
 ## Brand transition
 Volteviq is the new product name. The existing GitHub repository slug remains `voltrivex` until renamed; existing links and history are preserved. Trademark clearance is pending.
+
+### Volteviq Building Designer
+Editable residential circuit schedule with installed power, current, point counts, cable route quantities, formula explanations and CSV/JSON exports. The example is synthetic. Architectural CAD placement, protection sizing and official compliance are not implemented. Runtime verification pending.
