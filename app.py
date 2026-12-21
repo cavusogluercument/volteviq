@@ -1,6 +1,8 @@
 import streamlit as st
 from pathlib import Path
 from projects import ProjectStore
+from design import analyze_network
+import matplotlib.pyplot as plt
 import pandas as pd
 from io import StringIO, BytesIO
 from core import load_current, voltage_drop, parabolic_sag
@@ -15,7 +17,7 @@ from pdf_report import export_pdf
 st.set_page_config(page_title="Voltrivex Studio", layout="wide")
 st.title("Voltrivex Studio")
 st.caption("v0.5 development • Ön tasarım ve hesaplama prototipi")
-page=st.sidebar.radio("Modüller",["Proje merkezi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"])
+page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"])
 try:
     if page=="Proje merkezi":
         st.header("Elektrik mühendisliği çalışma alanı")
@@ -28,6 +30,30 @@ try:
                 st.success("Proje kaydedildi")
         st.dataframe(pd.DataFrame(store.list()))
         st.info("CAD ve GIS çizim motorları bu arayüze henüz entegre edilmedi.")
+    elif page=="Şebeke çizimi":
+        st.header("Koordinat tabanlı AG/OG şebeke taslağı")
+        nodes=st.data_editor(pd.DataFrame([dict(id="TR",x=0.0,y=0.0),dict(id="D1",x=50.0,y=0.0),dict(id="D2",x=50.0,y=40.0)]),num_rows="dynamic",key="network_nodes")
+        edges=st.data_editor(pd.DataFrame([dict(id="L1",start="TR",end="D1",cable="DEMO-01"),dict(id="L2",start="D1",end="D2",cable="DEMO-01")]),num_rows="dynamic",key="network_edges")
+        result=analyze_network(nodes.to_dict("records"),edges.to_dict("records"))
+        points={str(n["id"]).strip():(float(n["x"]),float(n["y"])) for n in nodes.to_dict("records")}
+        fig,ax=plt.subplots()
+        for seg in result["segments"]:
+            a,b=points[seg["start"]],points[seg["end"]]
+            ax.plot([a[0],b[0]],[a[1],b[1]],color="#0891b2")
+            ax.annotate(f'{seg["length_m"]:.1f} m',((a[0]+b[0])/2,(a[1]+b[1])/2))
+        for name,(x,y) in points.items():
+            ax.scatter(x,y,color="#164e63")
+            ax.annotate(name,(x,y),xytext=(5,5),textcoords="offset points")
+        ax.set_aspect("equal",adjustable="datalim")
+        ax.set_xlabel("X (m)")
+        ax.set_ylabel("Y (m)")
+        ax.grid(True,alpha=.25)
+        st.pyplot(fig)
+        plt.close(fig)
+        st.subheader("Otomatik kablo metrajı")
+        quantities=pd.DataFrame([dict(code=k,length_m=v) for k,v in result["quantities"].items()])
+        st.dataframe(quantities)
+        st.download_button("Metraj CSV indir",quantities.to_csv(index=False),"metraj.csv","text/csv")
     elif page=="Elektrik hesapları":
         kw=st.number_input("Güç (kW)",min_value=0.01,value=15.0)
         v=st.number_input("Gerilim (V)",min_value=1.0,value=400.0)
