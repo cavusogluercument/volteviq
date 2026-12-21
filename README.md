@@ -118,3 +118,6 @@ Studio includes three user levels, manual project preparation checklists and an 
 
 ### Quality checks
 CI includes Python syntax compilation, unit tests and Streamlit smoke tests for the project guide, Academy and integrated calculation page. Browser CAD tests and independent engineering verification remain pending.
+
+### Real application screenshots
+The Application screenshots workflow launches Studio and captures 15 pages plus the standalone CAD editor using Chromium. Download the PNG artifact from Actions after a successful run. Images are not yet verified or committed to the gallery.
