@@ -1,0 +1,50 @@
+{
+  "synthetic": true,
+  "tasks": [
+    {
+      "id": "A",
+      "name": "Saha etüdü",
+      "duration": 3
+    },
+    {
+      "id": "B",
+      "name": "Proje ve onay",
+      "duration": 5,
+      "depends_on": [
+        "A"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Malzeme hazırlığı",
+      "duration": 2,
+      "depends_on": [
+        "A"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Montaj",
+      "duration": 4,
+      "depends_on": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Test ve kabul",
+      "duration": 2,
+      "depends_on": [
+        "D"
+      ]
+    }
+  ],
+  "expected_duration_days": 14,
+  "expected_critical_activities": [
+    "A",
+    "B",
+    "D",
+    "E"
+  ]
+}
