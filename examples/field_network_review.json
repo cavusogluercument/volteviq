@@ -1,0 +1,36 @@
+{
+  "synthetic": true,
+  "nodes": [
+    {
+      "id": "A",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "B",
+      "x": 100,
+      "y": 0
+    },
+    {
+      "id": "C",
+      "x": 0,
+      "y": 20
+    }
+  ],
+  "edges": [
+    {
+      "id": "L",
+      "start": "A",
+      "end": "B",
+      "cable": "DEMO-C"
+    }
+  ],
+  "source_ids": [
+    "A"
+  ],
+  "max_span_m": 50,
+  "expected_issue_codes": [
+    "SPAN_LIMIT",
+    "DISCONNECTED"
+  ]
+}
