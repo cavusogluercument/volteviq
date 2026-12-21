@@ -3,7 +3,9 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'app.py'
+      - '**.py'
+      - 'examples/**'
+      - 'docs/academy/**'
       - 'studio_modules.py'
       - 'smart_ui.py'
       - 'cad/**'
@@ -30,6 +32,6 @@ jobs:
           python scripts/capture_screenshots.py
       - uses: actions/upload-artifact@v4
         with:
-          name: voltrivex-real-screenshots
+          name: volteviq-real-screenshots
           path: screenshots/*.png
           if-no-files-found: error
