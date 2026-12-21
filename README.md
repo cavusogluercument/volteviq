@@ -162,3 +162,6 @@ Editable residential circuit schedule with installed power, current, point count
 
 ### Volteviq Panel Designer
 Editable MCC motor schedule, aggregate active/reactive/apparent power, balanced line current, theoretical compensation and CSV/JSON export. Assumes simultaneous balanced sinusoidal inductive loads. No component sizing, panel layout, starting or protection coordination; runtime verification pending.
+
+### Volteviq GIS
+Editable WGS84 route points, map markers, spherical segment distances and GeoJSON/KML line exports. No interactive map drawing, survey-grade measurements, terrain or TPRO import. Runtime and export tests pending verification.
