@@ -135,3 +135,9 @@ Extract the source ZIP to a permanent folder, install Python 3.12 with the Pytho
 
 ## Beta release candidate
 Version 0.9.0-beta.1 is a release candidate, not a published stable release. See [CHANGELOG](CHANGELOG.md) and [release checklist](docs/RELEASE_CHECKLIST.md). [Successful screenshot workflow](https://github.com/cavusogluercument/voltrivex/actions/runs/50707615479) provides the capture artifact; gallery verification is pending.
+
+## Verified build artifacts
+- [Windows source distribution — successful CI](https://github.com/cavusogluercument/voltrivex/actions/runs/50707935693)
+- [Chromium screenshot archive — successful capture](https://github.com/cavusogluercument/voltrivex/actions/runs/50707615479)
+- [Python and Streamlit tests — successful CI](https://github.com/cavusogluercument/voltrivex/actions/runs/50707935722)
+Artifacts are available on the run pages while retained by GitHub. Windows installation and individual image inspection remain unverified.
