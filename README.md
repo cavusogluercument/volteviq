@@ -94,3 +94,6 @@ Not certified engineering or statutory payment software. Official TEDAŞ/ÇŞİD
 
 ### 3D route quantities
 `bim_route.py` calculates straight-segment 3D centerline quantities in metres. [Factory example](examples/field_bim_factory.json) · [Turkish lesson](docs/academy/21-bim-tr.md). IFC and solid modeling are not implemented.
+
+### Offline telemetry screening
+`telemetry.py` estimates energy from timestamped power samples and flags voltage, current and data gaps. [Example](examples/field_telemetry.json) · [Turkish lesson](docs/academy/22-telemetry-tr.md). No live SCADA, device control or billing-grade measurement.
