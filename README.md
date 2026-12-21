@@ -103,3 +103,6 @@ Not certified engineering or statutory payment software. Official TEDAŞ/ÇŞİD
 
 ### Project import validation
 `project_validation.py` checks bounded JSON imports and network schemas. [Example](examples/field_validation.json) · [Turkish lesson](docs/academy/24-validation-tr.md). Not a security audit or engineering certification.
+
+### Integrated engineering workflow
+`integrated.py` connects drawing takeoff, procurement planning and approved field payment. [Example](examples/field_integrated_project.json) · [Turkish lesson](docs/academy/25-integrated-tr.md). Final account and shared UI integration remain pending.
