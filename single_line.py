@@ -1,6 +1,7 @@
 """Radial single-line diagram, SVG export with escaped labels."""
 from collections import defaultdict, deque
 from html import escape
+from electrical_symbols import SYMBOL_PATHS, symbol_svg
 def single_line(nodes, edges, source):
     by_id={n["id"]:n for n in nodes}
     if len(by_id)!=len(nodes) or source not in by_id or len(nodes)>500:
@@ -27,5 +28,9 @@ def single_line(nodes, edges, source):
         parts.append(f'<text x="{(x+u)/2}" y="{min(y,v)-8}" font-size="10" text-anchor="middle">{escape(str(e.get("cable","")))}</text>')
     for a,(x,y) in pos.items():
         n=by_id[a]; label=escape(str(n.get("kind","node"))); name=escape(str(a))
+        if n.get("kind") in SYMBOL_PATHS:
+            parts.append(symbol_svg(n["kind"],x,y-12))
+            parts.append(f'<text x="{x}" y="{y+19}" text-anchor="middle" font-size="12">{name}</text>')
+            continue
         parts.append(f'<rect x="{x-65}" y="{y-25}" width="130" height="50" rx="5" fill="#e0f2fe" stroke="#0369a1"/><text x="{x}" y="{y-3}" text-anchor="middle" font-size="13">{name}</text><text x="{x}" y="{y+14}" text-anchor="middle" font-size="11">{label}</text>')
     return "".join(parts)+"</svg>"
