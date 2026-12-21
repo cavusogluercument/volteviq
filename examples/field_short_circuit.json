@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "name": "400 V pano üç faz kısa devre ön hesabı",
+  "voltage": 400,
+  "r_ohm": 0.006,
+  "x_ohm": 0.008,
+  "breaking_ka": 25,
+  "voltage_factor": 1,
+  "expected": {
+    "fault_ka": 23.09401077,
+    "capacity_screen_pass": true
+  },
+  "limitations": "Supplied Thevenin impedance; no IEC 60909 full calculation, peak current or coordination."
+}
