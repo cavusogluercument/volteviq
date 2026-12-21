@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "estimate": {
+    "items": [
+      {
+        "code": "DEMO-C",
+        "unit": "m",
+        "quantity": 500,
+        "unit_price": 100
+      }
+    ]
+  },
+  "stock": {
+    "DEMO-C": {
+      "unit": "m",
+      "on_hand": 200,
+      "reserved": 50,
+      "incoming": 100,
+      "safety_stock": 20
+    }
+  },
+  "expected_purchase_quantity": 270,
+  "expected_purchase_estimate": 27000
+}
