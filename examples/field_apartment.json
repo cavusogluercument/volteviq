@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "name": "2+1 daire elektrik tesisatı",
+  "voltage": 230,
+  "circuits": [
+    {
+      "id": "L1",
+      "points": 8,
+      "watts_per_point": 12,
+      "route_m": 30,
+      "cable": "DEMO-L"
+    },
+    {
+      "id": "P1",
+      "points": 6,
+      "watts_per_point": 200,
+      "route_m": 35,
+      "cable": "DEMO-P"
+    },
+    {
+      "id": "P2",
+      "points": 4,
+      "watts_per_point": 200,
+      "route_m": 25,
+      "cable": "DEMO-P"
+    },
+    {
+      "id": "D1",
+      "points": 1,
+      "watts_per_point": 2200,
+      "route_m": 15,
+      "cable": "DEMO-D"
+    }
+  ],
+  "expected": {
+    "installed_kw": 4.296,
+    "points": 19,
+    "cable_m": {
+      "DEMO-L": 30,
+      "DEMO-P": 60,
+      "DEMO-D": 15
+    }
+  },
+  "limitations": "Illustrative loads and routes, not code-compliant design or cable selection."
+}
