@@ -112,3 +112,6 @@ The Streamlit sidebar now includes integrated project, advisor, telemetry, 3D qu
 
 ### CAD editor improvements
 Standalone `cad/index.html` now includes JSON import/export, undo/redo, layer assignment, node type labels and segment dimensions. Browser testing and DXF UI integration remain pending.
+
+### Guided learning
+Studio includes three user levels, manual project preparation checklists and an Academy reader for numbered Turkish lessons. User levels currently affect guidance only, not engineering algorithms or permissions.
