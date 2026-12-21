@@ -165,3 +165,6 @@ Editable MCC motor schedule, aggregate active/reactive/apparent power, balanced 
 
 ### Volteviq GIS
 Editable WGS84 route points, map markers, spherical segment distances and GeoJSON/KML line exports. No interactive map drawing, survey-grade measurements, terrain or TPRO import. Runtime and export tests pending verification.
+
+### Volteviq Quantity Takeoff
+Editable drawing geometry, validated network JSON upload, cable allowance, node counts, user price mapping and CSV/JSON reports. Trench and conduit quantities are not automatically inferred. Runtime verification pending.
