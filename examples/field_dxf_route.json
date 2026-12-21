@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "nodes": [
+    {
+      "id": "TR",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "D1",
+      "x": 30,
+      "y": 40
+    }
+  ],
+  "edges": [
+    {
+      "id": "L1",
+      "start": "TR",
+      "end": "D1",
+      "cable": "DEMO-AG",
+      "layer": "AG"
+    }
+  ],
+  "expected_length_m": 50
+}
