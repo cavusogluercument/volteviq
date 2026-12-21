@@ -22,7 +22,7 @@ Voltrivex; elektrik tesisatı, AG/OG şebeke, abone bağlantısı, metraj, keşi
 | Building | building.py | Circuit schedules and route quantities |
 | Light | lighting.py, street_lighting.py | Lumen method and preliminary pole layout |
 | Panel | motor_panel.py | Motor load schedule |
-| Power | compensation.py, earthing.py | Reactive power and isolated rod resistance |
+| Power | compensation.py, earthing.py, fault.py | Reactive power, isolated rod resistance and three-phase fault screening |
 | Solar | solar.py | PV voltage screening and yield estimate |
 | Cost | cost.py, catalog.py, ledger.py, final_account.py | Estimate, measurement ledger, payment reconciliation |
 | Reports | reports.py, xlsx_report.py, pdf_report.py | CSV, Excel, PDF |
@@ -49,11 +49,11 @@ Test source files and a CI workflow are present; passing results have not been i
 
 ## Applied field cases / Saha senaryoları
 
-12 synthetic examples of a planned 30: AG network, underground trench, OG overhead route, transformer, subscriber, apartment, office lighting, street lighting, motor panel, compensation, rooftop PV, earthing. These are educational scenarios, not actual approved field projects.
+13 synthetic examples of a planned 30: AG network, underground trench, OG overhead route, transformer, subscriber, apartment, office lighting, street lighting, motor panel, compensation, rooftop PV, earthing, short circuit. These are educational scenarios, not actual approved field projects.
 
 ## Academy / Eğitim
 
-Seven Turkish lessons of a planned 20 cover building, indoor lighting, street lighting, motor panels, compensation, solar and earthing. Each explains concepts, formulas, assumptions, field workflow, common mistakes and exercises. In-app contextual lessons are planned.
+Eight Turkish lessons of a planned 20 cover building, indoor lighting, street lighting, motor panels, compensation, solar, earthing and short circuit. Each explains concepts, formulas, assumptions, field workflow, common mistakes and exercises. In-app contextual lessons are planned.
 
 ## Roadmap / Yol haritası
 
