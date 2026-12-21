@@ -121,3 +121,11 @@ CI includes Python syntax compilation, unit tests and Streamlit smoke tests for 
 
 ### Real application screenshots
 The Application screenshots workflow launches Studio and captures 15 pages plus the standalone CAD editor using Chromium. Download the PNG artifact from Actions after a successful run. Images are not yet verified or committed to the gallery.
+
+## Documentation / Dokümantasyon
+- [Türkçe kullanım kılavuzu](docs/USER_GUIDE_TR.md)
+- [English user guide](docs/USER_GUIDE_EN.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Engineering reference](docs/ENGINEERING_REFERENCE.md)
+- [Contributing](CONTRIBUTING.md)
+- [Academy](docs/academy/)
