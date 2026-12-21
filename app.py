@@ -25,14 +25,20 @@ from gis_studio import render_gis
 from takeoff_studio import render_takeoff
 from estimate_studio import render_estimate
 from payment_studio import render_payment
+from academy_quiz import render_quiz
+from engineering_review import render_review
 
 st.set_page_config(page_title="Volteviq Studio", layout="wide")
 st.title("Volteviq Studio")
-st.caption("v1.0.0-rc.1 • Ön tasarım ve hesaplama prototipi")
+st.caption("v1.0.0-rc.2 • Ön tasarım ve hesaplama prototipi")
 mode=st.sidebar.radio("Kullanıcı seviyesi",["Başlangıç","Mühendis","Uzman"])
-page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı","GIS güzergahı","Otomatik metraj","Poz ve keşif","Saha hakedişi"])
+page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı","GIS güzergahı","Otomatik metraj","Poz ve keşif","Saha hakedişi","Academy sınavı","Mühendislik kontrolü"])
 try:
-    if page=="Saha hakedişi":
+    if page=="Academy sınavı":
+        render_quiz()
+    elif page=="Mühendislik kontrolü":
+        render_review()
+    elif page=="Saha hakedişi":
         render_payment()
     elif page=="Poz ve keşif":
         render_estimate()
