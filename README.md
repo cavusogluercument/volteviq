@@ -147,3 +147,6 @@ Artifacts are available on the run pages while retained by GitHub. Windows insta
 
 ### Electrical symbols
 Twelve conceptual SVG symbols are available in `electrical_symbols.py` and used for recognized node types in the radial diagram. These are not verified IEC symbols; connector alignment and browser rendering require further validation.
+
+### AG/OG Designer
+A new Studio workspace combines editable node/edge tables, coordinate route preview, radial SVG diagram, cable quantities and JSON/DXF exports. It is a prototype, not TPRO file compatibility or a full graphical network editor. Runtime verification pending.
