@@ -79,3 +79,6 @@ Actual application screenshots are pending. Concept illustrations are not repres
 ## Limitations / Sınırlar
 
 Not certified engineering or statutory payment software. Official TEDAŞ/ÇŞİDB prices are not bundled; example prices are synthetic. TPRO proprietary interoperability is unverified. Engineering and regulatory compliance, protection, lightning safety and official approvals require independent qualified review. No license is asserted here; check repository licensing before reuse.
+
+### Project scheduling
+` schedule.py ` implements finish-to-start critical path scheduling. See [field example](examples/field_project_schedule.json) and [Turkish lesson](docs/academy/17-schedule-tr.md). Calendar and resource scheduling are not implemented.
