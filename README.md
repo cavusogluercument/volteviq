@@ -85,3 +85,6 @@ Not certified engineering or statutory payment software. Official TEDAŞ/ÇŞİD
 
 ### Inventory planning
 `inventory.py` calculates purchase requirements from estimate quantities, available stock, reservations, incoming deliveries and safety stock. [Example](examples/field_inventory.json) · [Turkish lesson](docs/academy/18-inventory-tr.md). Persistent stock transactions and procurement approvals are not implemented.
+
+### Tender preparation
+`tender.py` provides illustrative unit cost analysis and bid totals. [Example](examples/field_tender.json) · [Turkish lesson](docs/academy/19-tender-tr.md). No official procurement or tax compliance is asserted.
