@@ -6,7 +6,7 @@ jobs:
   package:
     runs-on: windows-latest
     env:
-      VOLTEVIQ_DATA_DIR: ${{ runner.temp }}/volteviq-test-data
+      VOLTEVIQ_DATA_DIR: .test-data
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
