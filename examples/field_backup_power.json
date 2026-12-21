@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "name": "Kritik yük UPS ve jeneratör ön boyutlandırması",
+  "kw": 10,
+  "pf": 0.8,
+  "reserve_percent": 20,
+  "hours": 1,
+  "efficiency": 0.9,
+  "usable_fraction": 0.8,
+  "battery_voltage": 240,
+  "expected": {
+    "design_kw": 12,
+    "minimum_kva": 15,
+    "battery_nominal_kwh": 16.6666667,
+    "battery_nominal_ah": 69.4444444
+  },
+  "limitations": "Steady state only; no transient, battery discharge curve or transfer design."
+}
