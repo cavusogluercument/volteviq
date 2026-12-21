@@ -2,7 +2,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"screenshots"
-PAGES=["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş","Saha proje dosyası","Bütünleşik proje","Proje kontrolü","Telemetri","3D metraj","İhale","Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı","GIS güzergahı","Otomatik metraj","Poz ve keşif","Saha hakedişi"]
+PAGES=["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş","Saha proje dosyası","Bütünleşik proje","Proje kontrolü","Telemetri","3D metraj","İhale","Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı","Bina tasarımı","Pano tasarımı","GIS güzergahı","Otomatik metraj","Poz ve keşif","Saha hakedişi","Academy sınavı","Mühendislik kontrolü"]
 def main():
     OUT.mkdir(exist_ok=True)
     with sync_playwright() as p:
@@ -19,6 +19,6 @@ def main():
         bounds=canvas.bounding_box()
         for x,y in [(0.25,0.25),(0.5,0.25),(0.5,0.5)]:
             canvas.click(position={"x":bounds["width"]*x,"y":bounds["height"]*y})
-        page.screenshot(path=str(OUT/"25-cad.png"),full_page=True)
+        page.screenshot(path=str(OUT/"27-cad.png"),full_page=True)
         browser.close()
 if __name__=="__main__": main()
