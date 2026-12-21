@@ -4,6 +4,8 @@ from io import StringIO, BytesIO
 from core import load_current, voltage_drop, parabolic_sag
 from cost import summarize
 from catalog import import_catalog
+from ledger import build_payment
+from final_account import reconcile
 from reports import export_payment
 from xlsx_report import export_xlsx
 from pdf_report import export_pdf
@@ -11,7 +13,7 @@ from pdf_report import export_pdf
 st.set_page_config(page_title="Voltrivex Studio", layout="wide")
 st.title("Voltrivex Studio")
 st.caption("v0.5 development • Ön tasarım ve hesaplama prototipi")
-page=st.sidebar.radio("Modüller",["Proje merkezi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Hakediş"])
+page=st.sidebar.radio("Modüller",["Proje merkezi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"])
 try:
     if page=="Proje merkezi":
         st.header("Elektrik mühendisliği çalışma alanı")
@@ -40,6 +42,22 @@ try:
             st.dataframe(pd.DataFrame.from_dict(catalog,orient="index"))
             st.session_state["catalog"]=catalog
         st.caption("Resmi fiyat listesi dahil değildir.")
+    elif page=="Yeşil defter":
+        st.header("Dönemsel imalat kayıtları")
+        planned=st.number_input("Onaylı miktar",min_value=0.0,value=100.0)
+        price=st.number_input("Birim fiyat",min_value=0.0,value=10.0)
+        period=st.number_input("Hakediş dönemi",min_value=1,value=2)
+        entries=st.data_editor(pd.DataFrame([dict(id="1",code="A",period=1,quantity=20.0),dict(id="2",code="A",period=2,quantity=30.0)]),num_rows="dynamic",key="ledger")
+        result=build_payment({"A":{"unit_price":price}},{"A":planned},entries.to_dict("records"),int(period))
+        st.dataframe(pd.DataFrame(result["items"]))
+        st.metric("Dönem tutarı",str(result["gross"]))
+    elif page=="Kesin hesap":
+        st.header("Kesin hesap mutabakatı")
+        items=st.data_editor(pd.DataFrame([dict(code="A",planned=100.0,actual=90.0,unit_price=10.0)]),num_rows="dynamic",key="final_account")
+        paid=st.number_input("Ödenen brüt tutar",min_value=0.0,value=800.0)
+        result=reconcile(items.to_dict("records"),paid)
+        st.dataframe(pd.DataFrame(result["items"]))
+        st.metric("Kalan brüt tutar",str(result["balance"]))
     else:
         catalog=st.session_state.get("catalog",{})
         default=[dict(code=k,planned=0.0,previous=0.0,cumulative=0.0,unit_price=float(v["unit_price"])) for k,v in catalog.items()] or [dict(code="DEMO-01",planned=100.0,previous=20.0,cumulative=50.0,unit_price=10.0)]
