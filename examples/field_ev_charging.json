@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "name": "Ticari otopark AC/DC şarj istasyonu",
+  "groups": [
+    {
+      "kind": "AC",
+      "count": 4,
+      "output_kw": 11,
+      "efficiency": 1,
+      "simultaneity": 0.5,
+      "equivalent_full_load_hours": 3
+    },
+    {
+      "kind": "DC",
+      "count": 2,
+      "output_kw": 60,
+      "efficiency": 0.95,
+      "simultaneity": 1,
+      "equivalent_full_load_hours": 2
+    }
+  ],
+  "voltage": 400,
+  "base_kw": 10,
+  "reserve_percent": 20,
+  "pf": 0.95,
+  "limitations": "AC power treated as grid-side EVSE rating; DC conversion efficiency assumed. Diversity requires verified load management."
+}
