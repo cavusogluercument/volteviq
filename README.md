@@ -106,3 +106,6 @@ Not certified engineering or statutory payment software. Official TEDAŞ/ÇŞİD
 
 ### Integrated engineering workflow
 `integrated.py` connects drawing takeoff, procurement planning and approved field payment. [Example](examples/field_integrated_project.json) · [Turkish lesson](docs/academy/25-integrated-tr.md). Final account and shared UI integration remain pending.
+
+### Studio integration
+The Streamlit sidebar now includes integrated project, advisor, telemetry, 3D quantities and tender pages with editable example JSON and downloadable results. This is a preliminary interface, not a finished CAD workstation.
