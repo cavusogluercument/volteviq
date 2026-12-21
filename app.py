@@ -20,8 +20,8 @@ from smart_ui import render_guide, render_academy
 from network_studio import render_network
 from connection_studio import render_connection
 
-st.set_page_config(page_title="Voltrivex Studio", layout="wide")
-st.title("Voltrivex Studio")
+st.set_page_config(page_title="Volteviq Studio", layout="wide")
+st.title("Volteviq Studio")
 st.caption("v0.5 development • Ön tasarım ve hesaplama prototipi")
 mode=st.sidebar.radio("Kullanıcı seviyesi",["Başlangıç","Mühendis","Uzman"])
 page=st.sidebar.radio("Modüller",["Proje merkezi","Şebeke çizimi","Elektrik hesapları","Mekanik","Poz kütüphanesi","Yeşil defter","Kesin hesap","Hakediş"]+list(MODULES)+["Proje rehberi","Academy","AG/OG Designer","Abone bağlantısı"])
