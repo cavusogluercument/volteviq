@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "name": "Üç motorlu pompa istasyonu MCC",
+  "voltage": 400,
+  "motors": [
+    {
+      "id": "M1",
+      "output_kw": 15,
+      "efficiency": 0.9,
+      "pf": 0.85
+    },
+    {
+      "id": "M2",
+      "output_kw": 7.5,
+      "efficiency": 0.88,
+      "pf": 0.82
+    },
+    {
+      "id": "M3",
+      "output_kw": 5.5,
+      "efficiency": 0.87,
+      "pf": 0.8
+    }
+  ],
+  "limitations": "Illustrative nameplate inputs. Sum of current magnitudes is not exact phasor sum; no starting, short circuit or protection validation."
+}
